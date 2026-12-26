@@ -4,7 +4,7 @@ import { publicRuntimeConfig } from "../../lib/publicConfig";
 
 const footerLinks = {
   '/about-us': 'About Us',
-  'https://discord.gg/korone': 'Discord',
+  'https://discord.gg/uZtXcYyzQv': 'Discord',
   '/auth/tos': 'Terms',
   '/auth/privacy': 'Privacy',
 };

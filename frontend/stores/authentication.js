@@ -68,7 +68,7 @@ const AuthenticationStore = createContainer(() => {
     isAuthenticated,
     isPending,
 
-    robux,
+    robux, setRobux,
     tix,
 
     notificationCount,

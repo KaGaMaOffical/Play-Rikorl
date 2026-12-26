@@ -12,6 +12,7 @@ namespace Roblox.Models.Economy
         // ES Extensions
         PlayingGame = 100,
         PlaceVisit,
+        DailyRikbux = 102,
     }
 
     public enum CurrencyType

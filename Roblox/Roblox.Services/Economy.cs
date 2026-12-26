@@ -11,6 +11,42 @@ namespace Roblox.Services;
 
 public class EconomyService : ServiceBase, IService
 {
+    private static readonly int[] DailyAmounts = { 30, 45, 59, 75, 90, 121, 180 };
+
+    public Task<object> DailyReward(long userId, bool claim)
+    {
+        return InTransaction<object>(async trx =>
+        {
+            // Serialize claims per account. Read the last payment only after obtaining the lock.
+            var balance = await db.QuerySingleAsync<long>(
+                "SELECT balance_robux FROM user_economy WHERE user_id = :userId" + (claim ? " FOR UPDATE" : ""),
+                new { userId }, trx);
+            var type = (int)PurchaseType.DailyRikbux;
+            var last = await db.QuerySingleOrDefaultAsync<(int amount, long elapsed)>(
+                @"SELECT amount, CAST(FLOOR(EXTRACT(EPOCH FROM (clock_timestamp() - created_at))) AS bigint)
+                  FROM user_transaction WHERE user_id_one = :userId AND type = :type
+                  ORDER BY created_at DESC, id DESC LIMIT 1", new { userId, type }, trx);
+            var previous = Array.IndexOf(DailyAmounts, last.amount);
+            var remaining = previous < 0 ? 0L : Math.Max(0L, 86400L - last.elapsed);
+            var index = last.elapsed >= 172800L ? 0 : (previous + 1) % DailyAmounts.Length;
+            int credited = 0;
+            if (claim && remaining == 0)
+            {
+                credited = DailyAmounts[index];
+                balance = await db.QuerySingleAsync<long>(
+                    @"UPDATE user_economy SET balance_robux = balance_robux + :credited
+                      WHERE user_id = :userId RETURNING balance_robux", new { credited, userId }, trx);
+                await db.ExecuteAsync(
+                    @"INSERT INTO user_transaction (type, user_id_one, user_id_two, currency_type, amount, created_at)
+                      VALUES (:type, :userId, 1, 1, :credited, clock_timestamp())",
+                    new { type, userId, credited }, trx);
+                remaining = 86400;
+            }
+            return new { balance, credited, remaining, amounts = DailyAmounts,
+                day = 1 + (remaining > 0 && credited == 0 ? previous : index) };
+        });
+    }
+
     public async Task<long> GetUserRobux(long userId)
     {
         return (await GetUserBalance(userId)).robux;

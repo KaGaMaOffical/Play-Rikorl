@@ -25,6 +25,21 @@ public class EconomyControllerV1 : ControllerBase
         FeatureFlags.FeatureCheck(FeatureFlag.EconomyEnabled);
     }
     
+    [HttpGet("daily-reward")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public Task<object> DailyReward()
+    {
+        FeatureCheck();
+        return services.economy.DailyReward(safeUserSession.userId, false);
+    }
+
+    [HttpPost("daily-reward")]
+    public Task<object> ClaimDailyReward()
+    {
+        FeatureCheck();
+        return services.economy.DailyReward(safeUserSession.userId, true);
+    }
+
     [HttpGet("users/{userId:long}/currency")]
     public async Task<dynamic> GetUserCurrency(long userId)
     {
