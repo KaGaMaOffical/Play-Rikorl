@@ -135,12 +135,12 @@ const NavSideBar = props => {
             <LinkEntry theme={getTheme()} name='Trade' url={getTradeStyle() === tradePageStyle.Legacy ? '/My/Trades.aspx' : '/trades'} icon='icon-nav-trade'
                        count={authStore.notificationCount.trades}/>
             <LinkEntry theme={getTheme()} name='Groups' url={getGroupPagesStyle() !== 'Modern' ? '/My/Groups.aspx' : '/groups'} icon='icon-nav-group'/>
-            <LinkEntry theme={getTheme()} name='Forums' url='/Forum/Default.aspx' icon='icon-nav-forum'/>
+            <LinkEntry theme={getTheme()} name='Forums' url={null} icon='icon-nav-forum'/>
             <LinkEntry theme={getTheme()} name='Download' url='/download' icon='icon-nav-download'/>
             {isStaff ? (
                 <LinkEntry theme={getTheme()} name='Panel' url='/admin' icon='icon-edit' count={0}/>
             ) : null}
-            <LinkEntry theme={getTheme()} name='Support' url='/support' icon='icon-nav-blog'/>
+            <LinkEntry theme={getTheme()} name='Support' url={null} icon='icon-nav-blog'/>
             <a href='/BuildersClub/Upgrade.ashx'><p className={s.upgradeNowButton}>Upgrade Now</p></a>
         </div>
     </div>

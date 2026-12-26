@@ -715,7 +715,7 @@ const TradesPage = () => {
           </select>
         </div>
         <a className={s.helpLink} href="/help">How do I trade?</a></>}
-        <div className={s.tradeList}>
+        <div className={s.tradeList} style={modern?{background:"transparent",border:0}:undefined}>
           {rows.length === 0 && trades.trades ? <div className={s.emptyState}>{modern?<div className="rk-no-trades"><svg width="98" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="4"><rect x="11" y="11" width="78" height="78" strokeWidth="1" opacity=".2" transform="rotate(-15 50 50)"/><path d="M28 42l12-9m-12 9 12 9m-12-9h41M72 58l-12-9m12 9-12 9m12-9H31"/></svg><h2>You have no {labels[trades.tradeType]?.toLowerCase()} trades</h2><p>All offers will appear here.</p><a href="/help">Learn More</a></div>:'No trades found.'}</div> : null}
           {!trades.trades ? <div className={s.emptyState}>Loading trades...</div> : null}
           {rows.map((trade) => <TradeRow

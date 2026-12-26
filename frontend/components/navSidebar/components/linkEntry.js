@@ -56,6 +56,9 @@ const LinkEntry = props => {
   const s = useStyles({ theme: props.theme });
   const [hover, setHover] = useState(false);
 
+  if (!props.url) return <div aria-disabled="true" className={s.wrapper} style={{opacity:0.6,cursor:"default"}}>
+    <p className={s.linkEntry}><span className={props.icon+" "+s.icon}/> <span className={s.name}>{props.name}</span></p>
+  </div>
   return <Link href={props.url}>
     <a className={s.link} style={{ color: 'inherit' }}>
       <div className={s.wrapper + ' hover-' + props.icon}

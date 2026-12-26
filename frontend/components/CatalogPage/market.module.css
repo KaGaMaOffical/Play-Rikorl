@@ -11,7 +11,7 @@
 .top form{flex:1;max-width:290px;min-width:140px}
 .top input,.option input:not([type=radio]){min-width:0;flex:1}
 .top select{width:180px;background:var(--rk-bg)}
-.top .buy,.popup .apply{background:#345cff;color:white;border-radius:9px}
+.top .buy,.popup .apply{background:#345cff;color:white!important;border-radius:9px}
 .cart b{position:absolute;right:-2px;top:0;border:1px solid white;border-radius:20px;background:#345cff;color:white;font-size:11px;padding:2px 7px}
 .filters{margin:10px 0 28px;gap:6px 14px}
 .filters>div>button{border-radius:20px;padding:5px 15px;color:color-mix(in srgb,currentColor 80%,var(--rk-bg))}
