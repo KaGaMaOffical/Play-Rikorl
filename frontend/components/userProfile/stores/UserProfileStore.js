@@ -90,7 +90,10 @@ const UserProfileStore = createContainer(() => {
         isAuthenticatedUserFollowingUserId({
             userId,
         }).then(setIsFollowing);
-        getUserConnections({ userId, returnUrls: true }).then(setUserConns);
+        setUserConns({});
+        getUserConnections({ userId, returnUrls: true }).then(data => {
+            if (data && typeof data === 'object' && !Array.isArray(data)) setUserConns(data);
+        }).catch(() => setUserConns({}));
         GetUserThumb3D(userId);
     }, [userId]);
     

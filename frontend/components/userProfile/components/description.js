@@ -87,8 +87,8 @@ const Description = props => {
             <div className={`flex justify-content-end`} style={{ marginBottom: 5 }}>
                 {
                     Object.entries(store.userConns).map(([platform, url]) => {
-                        if (!url || platform.toLowerCase() === "promotionchannelsvisibilityprivacy") return null;
-                        return <a title={ConvertSocialToHuman(platform)} className={s.connectionLink} href={url.startsWith("@") ? "#" : url} target={url.startsWith("@") ? "" : "_blank"} value={url} onClick={() => {
+                        if (typeof url !== "string" || !/^(https:\/\/|@)/i.test(url) || platform.toLowerCase() === "promotionchannelsvisibilityprivacy") return null;
+                        return <a key={platform} rel="noopener noreferrer" title={ConvertSocialToHuman(platform)} className={s.connectionLink} href={url.startsWith("@") ? "#" : url} target={url.startsWith("@") ? "" : "_blank"} value={url} onClick={() => {
                             if (!url.startsWith("@")) return;
                             setDiscordModalOpen(url);
                         }}>

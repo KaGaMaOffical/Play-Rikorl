@@ -33,13 +33,7 @@
         "downloadPageEnabled": true,
         "packagesEnabled": true,
         "userProfileUserStatusEnabled": true,
-        "downloadGameClients": [
-          {
-            "imageUrl": "https://www.pekora.zip/img/player.png",
-            "title": "Download the latest Pekora bootstrapper",
-            "url": "https://github.com/KoroneX/Korone-Bootstrapper/releases"
-          }
-        ]
+        "downloadGameClients": []
       },
       "baseUrl": "",
       "apiFormat": "/apisite/{0}{1}"

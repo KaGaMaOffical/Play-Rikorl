@@ -288,15 +288,7 @@ namespace Roblox.Website.Controllers
         }
 
         [HttpGetBypass("download3")]
-        public async Task<dynamic> DownloadPage()
-        {
-            //do this for anti reporting shit
-            if(userSession == null)
-                return Redirect("/");
-
-            var downloadPagePath = Path.Combine(AppContext.BaseDirectory, "download.html");
-            return Content(await System.IO.File.ReadAllTextAsync(downloadPagePath), "text/html");
-        }
+        public IActionResult DownloadPage() => Redirect("/download");
 
         // need to move years fully to universe havent done that yet because im lazy as shit
         [HttpGetBypass("set-year")]

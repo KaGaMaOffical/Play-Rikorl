@@ -47,7 +47,7 @@ public class Landing : RobloxPageModel
     public async Task<IActionResult> OnGet()
     {
         if (userSession != null)
-            return Redirect(download || Request.Query["download"] == "1" ? "/download3" : "/home");
+            return Redirect(download || Request.Query["download"] == "1" ? "/download" : "/home");
 
         try
         {
@@ -223,7 +223,7 @@ public class Landing : RobloxPageModel
         }
 
         await CreateSessionAndSetCookie(userId);
-        return Redirect(download || Request.Query["download"] == "1" ? "/download3" : "/home");
+        return Redirect(download || Request.Query["download"] == "1" ? "/download" : "/home");
     }
 
     private async Task<IActionResult> HandleSignup()
@@ -365,6 +365,6 @@ public class Landing : RobloxPageModel
         }
 
 
-        return Redirect(download || Request.Query["download"] == "1" ? "/download3" : "/home");
+        return Redirect(download || Request.Query["download"] == "1" ? "/download" : "/home");
     }
 }
