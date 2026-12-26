@@ -63,7 +63,13 @@ public static class RobloxSessionCookieWriter
         var configuredBaseUrl = Roblox.Configuration.ShortBaseUrl;
         if (!string.IsNullOrWhiteSpace(configuredBaseUrl))
         {
-            return "." + configuredBaseUrl.Trim().TrimStart('.');
+            var configuredHost = configuredBaseUrl.Trim().TrimStart('.');
+            // Single-label hosts (localhost) and IPs get a host-only cookie.
+            if (!configuredHost.Contains('.') || System.Net.IPAddress.TryParse(configuredHost, out _))
+            {
+                return null;
+            }
+            return "." + configuredHost;
         }
 
         var host = httpContext.Request.Host.Host;

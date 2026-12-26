@@ -1,4 +1,4 @@
-# requires Docker 24+ with Compose v2
+﻿# requires Docker 24+ with Compose v2
 
 name: korone-dev
 
@@ -262,28 +262,28 @@ services:
       - Roblox.ApiProxy
       - --urls
       - http://0.0.0.0:5200
-      - --ReverseProxy:Clusters:website-cluster:Destinations:primary:Address=http://roblox-website:5000
-      - --ReverseProxy:Clusters:gamepersistence-cluster:Destinations:primary:Address=http://game-persistence:5203
-      - --ReverseProxy:Clusters:api-cluster:Destinations:primary:Address=http://api-service:5204
-      - --ReverseProxy:Clusters:admin-cluster:Destinations:primary:Address=http://admin-service:5210
-      - --ReverseProxy:Clusters:games-cluster:Destinations:primary:Address=http://games-service:5211
-      - --ReverseProxy:Clusters:data-cluster:Destinations:primary:Address=http://data-service:5206
-      - --ReverseProxy:Clusters:donation-cluster:Destinations:primary:Address=http://donation-service:5205
-      - --ReverseProxy:Clusters:avatar-cluster:Destinations:primary:Address=http://avatar-service:5207
-      - --ReverseProxy:Clusters:thumbnails-cluster:Destinations:primary:Address=http://thumbnails-service:5208
-      - --ReverseProxy:Clusters:users-cluster:Destinations:primary:Address=http://users-service:5209
-      - --ReverseProxy:Routes:avatar-apisite-route:Match:Hosts:0=localhost
-      - --ReverseProxy:Routes:avatar-apisite-route:Match:Hosts:1=127.0.0.1
-      - --ReverseProxy:Routes:avatar-apisite-route:Match:Hosts:2=www.pekora.zip
-      - --ReverseProxy:Routes:thumbnails-apisite-route:Match:Hosts:0=localhost
-      - --ReverseProxy:Routes:thumbnails-apisite-route:Match:Hosts:1=127.0.0.1
-      - --ReverseProxy:Routes:thumbnails-apisite-route:Match:Hosts:2=www.pekora.zip
-      - --ReverseProxy:Routes:users-apisite-route:Match:Hosts:0=localhost
-      - --ReverseProxy:Routes:users-apisite-route:Match:Hosts:1=127.0.0.1
-      - --ReverseProxy:Routes:users-apisite-route:Match:Hosts:2=www.pekora.zip
-      - --ReverseProxy:Routes:games-apisite-route:Match:Hosts:0=localhost
-      - --ReverseProxy:Routes:games-apisite-route:Match:Hosts:1=127.0.0.1
-      - --ReverseProxy:Routes:games-apisite-route:Match:Hosts:2=www.pekora.zip
+      - --ReverseProxy:Clusters:website_cluster:Destinations:primary:Address=http://roblox-website:5000
+      - --ReverseProxy:Clusters:gamepersistence_cluster:Destinations:primary:Address=http://game-persistence:5203
+      - --ReverseProxy:Clusters:api_cluster:Destinations:primary:Address=http://api-service:5204
+      - --ReverseProxy:Clusters:admin_cluster:Destinations:primary:Address=http://admin-service:5210
+      - --ReverseProxy:Clusters:games_cluster:Destinations:primary:Address=http://games-service:5211
+      - --ReverseProxy:Clusters:data_cluster:Destinations:primary:Address=http://data-service:5206
+      - --ReverseProxy:Clusters:donation_cluster:Destinations:primary:Address=http://donation-service:5205
+      - --ReverseProxy:Clusters:avatar_cluster:Destinations:primary:Address=http://avatar-service:5207
+      - --ReverseProxy:Clusters:thumbnails_cluster:Destinations:primary:Address=http://thumbnails-service:5208
+      - --ReverseProxy:Clusters:users_cluster:Destinations:primary:Address=http://users-service:5209
+      - --ReverseProxy:Routes:avatar_apisite_route:Match:Hosts:0=localhost
+      - --ReverseProxy:Routes:avatar_apisite_route:Match:Hosts:1=127.0.0.1
+      - --ReverseProxy:Routes:avatar_apisite_route:Match:Hosts:2=www.pekora.zip
+      - --ReverseProxy:Routes:thumbnails_apisite_route:Match:Hosts:0=localhost
+      - --ReverseProxy:Routes:thumbnails_apisite_route:Match:Hosts:1=127.0.0.1
+      - --ReverseProxy:Routes:thumbnails_apisite_route:Match:Hosts:2=www.pekora.zip
+      - --ReverseProxy:Routes:users_apisite_route:Match:Hosts:0=localhost
+      - --ReverseProxy:Routes:users_apisite_route:Match:Hosts:1=127.0.0.1
+      - --ReverseProxy:Routes:users_apisite_route:Match:Hosts:2=www.pekora.zip
+      - --ReverseProxy:Routes:games_apisite_route:Match:Hosts:0=localhost
+      - --ReverseProxy:Routes:games_apisite_route:Match:Hosts:1=127.0.0.1
+      - --ReverseProxy:Routes:games_apisite_route:Match:Hosts:2=www.pekora.zip
     ports:
       - "127.0.0.1:5200:5200"
     environment:
@@ -434,6 +434,9 @@ services:
   asset-validation:
     image: golang:1.25-alpine
     working_dir: /app
+    environment:
+      # air@latest requires go >= 1.26; let the go toolchain auto-download it
+      GOTOOLCHAIN: "auto"
     volumes:
       - ./AssetValidationServiceV2:/app
       - go_pkg_cache:/go/pkg/mod

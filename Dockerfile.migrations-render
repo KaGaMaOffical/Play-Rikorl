@@ -1,0 +1,8 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY api/package.json api/package-lock.json ./
+RUN npm ci
+COPY api/knexfile.js ./
+COPY api/migrations ./migrations
+EXPOSE 10000
+CMD ["sh", "-c", "npx knex migrate:latest && node -e \"require('http').createServer((q,s)=>s.end('ok')).listen(10000)\""]

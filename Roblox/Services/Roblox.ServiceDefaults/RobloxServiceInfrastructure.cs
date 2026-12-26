@@ -32,7 +32,7 @@ public static class RobloxServiceInfrastructure
         Roblox.Configuration.IsCdnEnabled = configuration.GetValue("IsCdnEnabled", Roblox.Configuration.IsCdnEnabled);
         Roblox.Configuration.BaseUrl = configuration["BaseUrl"] ?? Roblox.Configuration.BaseUrl ?? string.Empty;
         Roblox.Configuration.ShortBaseUrl = !string.IsNullOrWhiteSpace(Roblox.Configuration.BaseUrl)
-            ? Roblox.Configuration.BaseUrl.Replace("https", "http").Replace("http://www.", "")
+            ? ExtractHost(Roblox.Configuration.BaseUrl)
             : Roblox.Configuration.ShortBaseUrl ?? string.Empty;
 
         Roblox.Configuration.AssetDirectory = configuration["Directories:Asset"] ?? Roblox.Configuration.AssetDirectory ?? string.Empty;
@@ -60,6 +60,15 @@ public static class RobloxServiceInfrastructure
         Roblox.Configuration.ArbiterAuthorization = configuration["ArbiterAuthorization"] ?? Roblox.Configuration.ArbiterAuthorization ?? string.Empty;
         
         var renderBaseUrl = configuration["Render:BaseUrl"] ?? $"https://arbiter.{Roblox.Configuration.ShortBaseUrl}";
+
+        static string ExtractHost(string url)
+        {
+            if (Uri.TryCreate(url, UriKind.Absolute, out var parsed))
+            {
+                return parsed.Host;
+            }
+            return url.Split('/')[0].Split(':')[0];
+        }
         if (!string.IsNullOrWhiteSpace(renderBaseUrl))
         {
             RenderHttpClient.Configure(

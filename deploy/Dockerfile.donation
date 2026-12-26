@@ -1,0 +1,17 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet publish "Roblox/Services/Roblox.Services.Donation/Roblox.Services.Donation.csproj" -c Release -o /app/publish /p:UseAppHost=false
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+ENV ASSEMBLY_NAME=Roblox.Services.Donation
+COPY --from=build /app/publish ./
+COPY --from=build /src/Roblox/Roblox.Libraries/Templates ./Roblox/Roblox.Libraries/Templates
+COPY --from=build /src/Roblox/Roblox.Libraries/Json ./Roblox/Roblox.Libraries/Json
+COPY --from=build /src/Roblox/Roblox.Libraries/StudioScripts ./Roblox/Roblox.Libraries/StudioScripts
+COPY --from=build /src/Roblox/Roblox.Rendering/internalscripts ./Roblox/Roblox.Rendering/internalscripts
+COPY --from=build /src/admin/public ./admin/public
+COPY --from=build /src/api ./api
+ENV ASPNETCORE_URLS=http://0.0.0.0:10000
+EXPOSE 10000
+CMD ["sh", "-c", "dotnet ${ASSEMBLY_NAME}.dll"]
