@@ -78,6 +78,7 @@ public class TotpSetup : RobloxPageModel
             }
             await services.users.UpdateTotpStatus(userSession.userId, TotpStatus.Enabled);
             status = (int)TotpStatus.Enabled;
+            if (Request.Query["from"] == "admin") return Redirect("/admin/");
             successMessage = "2FA has been enabled";
             return new PageResult();
         }

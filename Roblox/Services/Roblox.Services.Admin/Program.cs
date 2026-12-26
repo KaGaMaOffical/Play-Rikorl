@@ -10,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 Roblox.Services.Assets.AssetRenderQueue.Configure(builder.Configuration);
 
 builder.AddRobloxServiceDefaults("Roblox.Services.Admin", ServiceExposure.InternalService);
+await Roblox.Web.Infrastructure.Http.RobloxIpHasher.InitializeIpHashSetupAsync();
 await FeatureFlags.RefreshOnceAsync();
 builder.Services.AddSingleton<IAdminStaffAuthorizationService, AdminStaffAuthorizationService>();
 builder.Services.AddSingleton<IAdminTwoFactorStore, AdminTwoFactorStore>();

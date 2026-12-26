@@ -86,29 +86,44 @@ public class AdminController : RobloxControllerBase
     [SkipAdminTwoFactor]
     public async Task<IActionResult> ShowPrompt()
     {
-        var returnUrlJson = System.Text.Json.JsonSerializer.Serialize($"https://www.{Configuration.ShortBaseUrl}/admin/");
+        Response.Headers["Cache-Control"] = "no-store";
+        if (await services.users.GetTotpStatus(safeUserSession.userId) != Roblox.Dto.Users.TotpStatus.Enabled)
+            return Redirect("/auth/2fa?from=admin");
 
-        return Content($$"""
+        return Content("""
+        <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Admin verification · Rikorl</title>
+        <style>
+        body{background:#121215;color:#f7f7f8;font:16px system-ui;display:grid;place-items:center;min-height:100vh;margin:0}
+        form{width:min(360px,80vw);padding:26px;background:#25272e;border-radius:14px}
+        h1{font-size:23px;margin:0 0 12px}
+        input,button{width:100%;box-sizing:border-box;border-radius:8px;color:white;padding:12px;margin-top:14px;font:inherit}
+        input{background:#17191f;border:1px solid #818391;letter-spacing:6px}button{background:#335fff;border:none;cursor:pointer}
+        a{color:#a7c4ff}p{color:#ffc2c2}
+        </style>
+        <form><h1>Rikorl admin</h1><label>Enter the six-digit code from your authenticator app.
+        <input required autofocus autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></label>
+        <button>Verify</button><p role="alert"></p><a href="/home">Back to Home</a></form>
         <script>
-            var code = prompt("Enter your 2FA code");
-            if (code) {
-                fetch(`/v1/2fa/verify?code=${encodeURIComponent(code)}`, {
-                    method: "POST",
-                }).then(r => {
-                    if (r.ok) window.location = {{returnUrlJson}};
-                    else prompt("Invalid code, try again") && (window.location = window.location.href);
-                });
-            } else {
-                window.location = "/home";
-            }
-        </script>
-    """, "text/html");
+        document.querySelector("form").onsubmit=async event=>{
+          event.preventDefault();
+          const button=document.querySelector("button"), input=document.querySelector("input");
+          button.disabled=true;
+          try {
+            const response=await fetch("/apisite/admin/v1/2fa/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(input.value)});
+            if(response.ok && !response.redirected){location.replace("/admin/");return;}
+            document.querySelector("p").textContent=response.status===429?"Wait a minute before trying again.":"Verification failed. Check the code and try again.";
+          } catch {document.querySelector("p").textContent="Unable to connect. Try again.";}
+          button.disabled=false;input.value="";input.focus();
+        };
+        </script></html>
+        """, "text/html");
     }
 
     [HttpPost("2fa/verify")]
     [SkipAdminTwoFactor]
     [SkipRobloxCsrf]
-    public async Task<IActionResult> VerifyPrompt([FromQuery] string code)
+    public async Task<IActionResult> VerifyPrompt([FromBody] string code)
     {
         if (!IsLoggedIn())
             throw new Roblox.Services.Exceptions.RobloxException(401, 0, "Unauthorized");
