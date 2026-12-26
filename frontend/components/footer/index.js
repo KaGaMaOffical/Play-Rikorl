@@ -12,7 +12,7 @@ const footerLinks = {
 const useFooterStyles2 = createUseStyles({
   footerContainer:{
     padding: '12px',
-    background: p => p.theme === themeType.dark || p.theme === themeType.obc2019 ? '#393939' : 'var(--white-color)',
+    background: '#000',
     width: '100%',
     marginTop: '40px',
     boxShadow: '0 0 3px rgba(25, 25, 25, 0.3)',
@@ -48,11 +48,11 @@ const useFooterStyles2 = createUseStyles({
     '& a':{
       fontSize: '16px',
       fontWeight: '500',
-      color: p => p.theme === themeType.dark ? '#var(--text-color-secondary-dark)' : 'var(--text-color-secondary)',
+      color: '#d6d6dc',
       textDecoration: 'none',
       '&:hover':{
         textDecoration: 'none',
-        color: 'var(--text-color-primary)',
+        color: '#fff',
       }
     }
   },
@@ -63,7 +63,7 @@ const useFooterStyles2 = createUseStyles({
     margin: '12px auto',
     textAlign: 'center',
     width: '78%',
-    color: p => p.theme === themeType.dark ? '#var(--text-color-secondary-dark)' : 'var(--text-color-secondary)',
+    color: '#d6d6dc',
     lineHeight: '1.5em',
     wordWrap: 'break-word',
     hyphens: 'none',
