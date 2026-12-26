@@ -105,6 +105,7 @@ Recommended split:
 - `Roblox.Website`
   - keep your existing full production config
   - `Discord:SignupWebhookUrl` (required to enable signup notifications)
+  - `Discord:ClientSecret` (required for Discord OAuth)
 - `Roblox.Services.Data`
   - `Authorization`
   - `Postgres`
@@ -140,6 +141,8 @@ Recommended split:
 Keep these Donation credentials only in the server-local `appsettings.Production.json`. Do not commit them. Rotate any Stripe webhook secret or infrastructure credential that was previously committed.
 
 Keep `Discord:SignupWebhookUrl` only in the server-local `Roblox.Website\appsettings.Production.json`, or configure it as the runtime environment variable `Discord__SignupWebhookUrl`. Use a newly rotated webhook URL; notifications are sent only after a successful signup with verified Discord identity. This webhook sends messages but does not create an online bot presence.
+
+Configure the Discord OAuth client secret securely in the `Roblox.Website` runtime as `Discord__ClientSecret`; do not commit its value. In the Discord Developer Portal, add `https://play-rikorl.onrender.com/api/discordapplicationcallback` to OAuth2 Redirects. The application callback defaults to `/api/discordapplicationcallback` when `Discord:ApplicationCallback` is unset.
 
 Set the frontend destination in the server-local `Roblox.ApiProxy\appsettings.Production.json`:
 

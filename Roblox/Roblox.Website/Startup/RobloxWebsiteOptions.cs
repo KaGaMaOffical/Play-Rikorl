@@ -1,3 +1,5 @@
+using Roblox.Libraries.DiscordApi;
+
 namespace Roblox.Website.Startup;
 
 public sealed class RobloxWebsiteOptions
@@ -81,7 +83,7 @@ public sealed class RobloxDiscordOptions
     public string BotToken { get; set; } = string.Empty;
     public string LogChannelId { get; set; } = string.Empty;
     public string LockChannelId { get; set; } = string.Empty;
-    public string ApplicationCallback { get; set; } = string.Empty;
+    public string ApplicationCallback { get; set; } = DiscordOAuthRequestBuilder.ApplicationCallbackPath;
     public string LoginCallback { get; set; } = string.Empty;
     public string LinkCallback { get; set; } = string.Empty;
 }

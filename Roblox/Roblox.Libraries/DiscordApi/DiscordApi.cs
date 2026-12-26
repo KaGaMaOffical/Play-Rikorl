@@ -91,18 +91,13 @@ public class DiscordApi
 
     private async Task<DiscordTokenResponse?> RequestAccessToken(string codeOrRefreshToken, bool useRefreshToken)
     {
-        var form = new Dictionary<string, string>
-        {
-            { "client_id", Configuration.DiscordClientId.ToString() },
-            { "client_secret", Configuration.DiscordClientSecret.ToString() },
-            { "grant_type", useRefreshToken ? "refresh_token" : "authorization_code" },
-            { "redirect_uri", RedirectUri },
-            { "scope", "identify guilds.join" },
-            { useRefreshToken ? "refresh_token" : "code", codeOrRefreshToken }
-        };
-
-        var response = await discordClient.PostAsync("oauth2/token", new FormUrlEncodedContent(form));
-
+        using var content = DiscordOAuthRequestBuilder.CreateTokenRequestContent(
+            Configuration.DiscordClientId.ToString(),
+            Configuration.DiscordClientSecret,
+            RedirectUri,
+            codeOrRefreshToken,
+            useRefreshToken);
+        var response = await discordClient.PostAsync("oauth2/token", content);
 
         string body = await response.Content.ReadAsStringAsync();
         if (!response.IsSuccessStatusCode)
