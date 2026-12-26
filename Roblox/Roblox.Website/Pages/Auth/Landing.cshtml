@@ -84,16 +84,12 @@
             <h2 class="fs-5 fw-bold text-center mb-2">Create account</h2>
             <p class="text-center text-muted small mb-3">Join the community and start playing.</p>
 
-            @if (Model.discordUser == null) {
+            @if (Model.showDiscordSignupVerificationPrompt) {
                 <a href="/api/discordapplicationcallback" class="btn btn-primary w-100 mb-3 fw-bold" style="background-color: #5865f2; border: none;">
-                    <i class="bi bi-discord"></i> Verify with Discord @(Model.requireDiscordSignupVerification ? "" : "(optional)")
+                    <i class="bi bi-discord"></i> Verify with Discord
                 </a>
-                <p class="text-muted text-center" style="font-size:11px;">
-                    @(Model.requireDiscordSignupVerification
-                        ? "Discord verification is required for new accounts."
-                        : "Discord verification is optional right now.")
-                </p>
-            } else {
+                <p class="text-muted text-center" style="font-size:11px;">Discord verification is required for new accounts.</p>
+            } else if (Model.discordUser != null) {
                 <div class="d-flex align-items-center gap-2 mb-3 p-2 rounded" role="status" aria-live="polite" aria-label="Verified Discord profile" style="background:rgba(88,101,242,0.12);border:1px solid rgba(88,101,242,0.35);">
                     @if (Model.discordAvatarUrl != null) {
                         <img src="@Model.discordAvatarUrl" width="40" height="40" class="rounded-circle flex-shrink-0" alt="avatar">

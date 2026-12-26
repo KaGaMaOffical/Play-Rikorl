@@ -6,4 +6,9 @@ public static class DiscordSignupPolicy
     {
         return !requireVerification || hasVerifiedDiscordAccount;
     }
+
+    public static bool ShouldShowVerificationPrompt(bool requireVerification, bool hasVerifiedDiscordAccount)
+    {
+        return requireVerification && !hasVerifiedDiscordAccount;
+    }
 }

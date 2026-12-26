@@ -36,7 +36,9 @@ public class Landing : RobloxPageModel
     public string? signupSuccess { get; set; }
     public bool loginDisabled { get; set; }
     public bool signupDisabled { get; set; }
-    public bool requireDiscordSignupVerification => _requireDiscordSignupVerification;
+    public bool showDiscordSignupVerificationPrompt => DiscordSignupPolicy.ShouldShowVerificationPrompt(
+        _requireDiscordSignupVerification,
+        discordUser != null);
     public DiscordUser? discordUser { get; set; }
     public string? discordAvatarUrl => discordUser != null && discordUser.AvatarHash != null
         ? $"https://cdn.discordapp.com/avatars/{discordUser.Id}/{discordUser.AvatarHash}.png?size=64"

@@ -14,7 +14,13 @@ public class DiscordSignupPolicyTests
         Assert.False(DiscordSignupPolicy.CanSignup(
             discordOptions.RequireSignupVerification,
             hasVerifiedDiscordAccount: false));
+        Assert.True(DiscordSignupPolicy.ShouldShowVerificationPrompt(
+            discordOptions.RequireSignupVerification,
+            hasVerifiedDiscordAccount: false));
         Assert.True(DiscordSignupPolicy.CanSignup(
+            discordOptions.RequireSignupVerification,
+            hasVerifiedDiscordAccount: true));
+        Assert.False(DiscordSignupPolicy.ShouldShowVerificationPrompt(
             discordOptions.RequireSignupVerification,
             hasVerifiedDiscordAccount: true));
     }
@@ -25,6 +31,9 @@ public class DiscordSignupPolicyTests
         var discordOptions = new RobloxDiscordOptions { RequireSignupVerification = false };
 
         Assert.True(DiscordSignupPolicy.CanSignup(
+            discordOptions.RequireSignupVerification,
+            hasVerifiedDiscordAccount: false));
+        Assert.False(DiscordSignupPolicy.ShouldShowVerificationPrompt(
             discordOptions.RequireSignupVerification,
             hasVerifiedDiscordAccount: false));
     }
