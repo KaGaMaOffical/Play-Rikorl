@@ -84,7 +84,10 @@ const LoginArea = props => {
             // We use an api instead of document.cookie so that it can be httponly
             sendLoginRequest(value).then(() => {
                 window.location.href = '/home';
-            })
+            }).catch(e => {
+                setFeedback(e.response?.data?.message || e.response?.data?.errors?.[0]?.message || e.message);
+                setLocked(false);
+            });
             return;
         }
 

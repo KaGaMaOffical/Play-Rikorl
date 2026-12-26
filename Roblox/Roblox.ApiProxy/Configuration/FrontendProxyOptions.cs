@@ -10,5 +10,7 @@ public sealed class FrontendProxyOptions
     [
         "pekora.zip",
         "www.pekora.zip",
+        "play-rikorl.onrender.com",
+        "rikorl-frontend.onrender.com",
     ];
 }

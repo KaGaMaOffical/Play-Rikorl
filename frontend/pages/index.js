@@ -6,8 +6,10 @@ const IndexPage = props => {
   useEffect(() => {
     if (auth.isAuthenticated) {
       window.location.href = '/home';
+    } else if (!auth.isPending) {
+      window.location.href = '/login';
     }
-  }, [auth.isAuthenticated]);
+  }, [auth.isAuthenticated, auth.isPending]);
 
   return null;
 }

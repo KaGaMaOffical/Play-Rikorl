@@ -61,11 +61,7 @@ const LoginArea = props => {
           <p className={s.text}>
             <a className={s.link} onClick={(e) => {
               e.preventDefault();
-              if (getFlag('clientSideRenderingEnabled', false)) {
-                Router.push('/');
-              } else {
-                window.location.href = '/';
-              }
+              window.location.href = '/login';
             }}>
               Login
             </a>
@@ -74,7 +70,7 @@ const LoginArea = props => {
         </div>
         <div className='col-6'>
           <p className={s.text}>
-            <a className={`${s.link} ${s.signupLink}`} href='/'>
+            <a className={`${s.link} ${s.signupLink}`} href='/login?signup=1'>
               Sign Up
             </a>
           </p>

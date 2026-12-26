@@ -74,7 +74,7 @@ const LoginModal = props => {
             const username = userRef.current.value;
             const password = passRef.current.value;
             login({ username, password }).then(userInfo => {
-              window.location.reload();
+              window.location.href = '/home';
             })
               .catch(e => {
                 if (e.response && e.response.data) {
@@ -89,7 +89,10 @@ const LoginModal = props => {
           }}>Log In</button>
         </div>
         <div className='col-6'>
-          <button className={`btn ${s.btnSecondary} ${s.btn}`}>Sign up</button>
+          <button className={`btn ${s.btnSecondary} ${s.btn}`} onClick={(e) => {
+            e.preventDefault();
+            window.location.href = '/login?signup=1';
+          }}>Sign up</button>
         </div>
       </div>
       <div className='row mt-2'>

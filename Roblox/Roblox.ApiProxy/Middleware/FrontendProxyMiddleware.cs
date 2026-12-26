@@ -68,7 +68,6 @@ public sealed class FrontendProxyMiddleware
         "/persistence/",
         "/presence/",
         "/device/",
-        "/login/",
         "/oauth/",
         "/.well-known/",
         "/notifications/",
