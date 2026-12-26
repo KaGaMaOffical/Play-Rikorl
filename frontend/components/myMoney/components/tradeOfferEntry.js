@@ -35,7 +35,7 @@ const TradeOfferEntry = (props) => {
       </div>
       <div className='col-4'>
         <p className={s.value}>
-          <span className={s.valueLabel}>Value:</span> <img className={s.robuxIconLg} src='/img/img-robux.png' />
+          <span className={s.valueLabel}>Value:</span> <img className={s.robuxIconLg} src='/img/rikorl-robux.png' />
           <span className={s.robuxLabel}>{valueInRobux}</span>
         </p>
       </div>

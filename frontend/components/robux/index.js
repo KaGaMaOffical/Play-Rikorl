@@ -7,7 +7,6 @@ const useRobuxStyles = createUseStyles({
     fontSize: '12px',
   },
   image: {
-    background: `url("/img/img-robux.png")`,
     width: '18px',
     height: '12px',
     float: 'left',
@@ -25,7 +24,7 @@ const Robux = props => {
   const s = useRobuxStyles();
   return <>
     {props.prefix ? <span className={s.text + ' ' + s.prefix}>{props.prefix}</span> : null}
-    <span className={s.image}></span>
+    <span className={s.image + " rikorl-coin"}></span>
     <span className={s.text}>{props.children}</span>
   </>
 }

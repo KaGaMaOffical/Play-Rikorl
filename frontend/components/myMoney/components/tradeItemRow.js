@@ -68,7 +68,7 @@ const useTradeLabelStyles = createUseStyles({
 
 const TradeLabelWithRobux = props => {
   const s = useTradeLabelStyles();
-  return <p className={s.rapText}>{props.name} <img className={s.robuxIcon} src='/img/img-robux.png' /> {props.amount || '-'}</p>;
+  return <p className={s.rapText}>{props.name} <img className={s.robuxIcon} src='/img/rikorl-robux.png' /> {props.amount || '-'}</p>;
 }
 
 const TradeItem = props => {

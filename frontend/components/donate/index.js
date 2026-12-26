@@ -974,7 +974,7 @@ const Donate = () => {
                     <p className={s.amount}>${tier.amount}</p>
                     <p className={s.robuxRow}>
                         +{tier.robux.toLocaleString()}
-                        <img src='/img/img-robux.png' alt='Robux' className={s.robuxIcon} />
+                        <img src='/img/rikorl-robux.png' alt='Robux' className={s.robuxIcon} />
                         {tier.bundle && <span className={s.bundleTag}>+ all items</span>}
                     </p>
                     <button

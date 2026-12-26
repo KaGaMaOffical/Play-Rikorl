@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { createUseStyles } from "react-jss";
-import getFlag from "../../../lib/getFlag";
 import { logout } from "../../../services/auth";
 import AuthenticationStore from "../../../stores/authentication";
 import Link from "../../link";
@@ -164,9 +163,6 @@ const useLoginAreaStyles = createUseStyles({
     float: "left",
     position: "relative",
   },
-  tixContainer: {
-    //paddingRight: '9px'
-  },
   robuxContainer: {
     paddingLeft: '6px'
   },
@@ -265,18 +261,6 @@ const LoggedInArea = (props) => {
               </span>
             </a>
           </li>
-          {getFlag("showTicketBalace", false) ? (
-            <>
-              <li className={`${s.currencyContainer} ${s.tixContainer}`}>
-                <a className={`${s.currencyLink}`} href='/My/Money.aspx'>
-                  <span className="icon-nav-tix" />
-                  <span className={s.currencySpan}>
-                    {authStore.tix === null ? "?" : authStore.tix.toLocaleString()}
-                  </span>
-                </a>
-              </li>
-            </>
-          ) : null}
           <li className={`${s.text}`}>
             <a
               onClick={(e) => {

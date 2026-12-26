@@ -2,7 +2,6 @@ import { createUseStyles } from "react-jss";
 
 const useRobuxStyles = createUseStyles({
   image: {
-    background: `url("/img/img-robux.png")`,
     width: '18px',
     height: '12px',
     display: 'inline-block',
@@ -24,13 +23,13 @@ const Robux = props => {
   const s = useRobuxStyles();
   if (props.inline) {
     return <>
-      <div className={s.image}></div>
+      <div className={s.image + " rikorl-coin"}></div>
       <span className={s.amount}>{props.children}</span>
     </>
   }
   return <p className='mb-0'>
     <span className={s.prefix}>{props.prefix}</span>
-    <div className={s.image}></div>
+    <div className={s.image + " rikorl-coin"}></div>
     <span className={s.amount}>{props.children}</span>
   </p>
 }

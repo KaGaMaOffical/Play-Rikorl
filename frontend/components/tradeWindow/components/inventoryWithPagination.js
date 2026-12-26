@@ -38,8 +38,8 @@ const ItemEntry = props => {
         <ItemImage className='pt-0' id={props.assetId} name={props.name}></ItemImage>
       </div>
       {open && <div>
-        <p className={s.statEntry}><span className='fw-700'>Avg. Price: </span> <img style={{ height: '7px' }} src='/img/img-robux.png'></img> <span className={s.robux}>{props.recentAveragePrice || '-'}</span></p>
-        <p className={s.statEntry}><span className='fw-700'>Orig. Price: </span> <img style={{ height: '7px' }} src='/img/img-robux.png'></img> <span className={s.robux}>{props.originalPrice || '-'}</span></p>
+        <p className={s.statEntry}><span className='fw-700'>Avg. Price: </span> <img style={{ height: '7px' }} src='/img/rikorl-robux.png'></img> <span className={s.robux}>{props.recentAveragePrice || '-'}</span></p>
+        <p className={s.statEntry}><span className='fw-700'>Orig. Price: </span> <img style={{ height: '7px' }} src='/img/rikorl-robux.png'></img> <span className={s.robux}>{props.originalPrice || '-'}</span></p>
         <p className={s.statEntry}><span className='fw-700'>Serial #: </span> {props.serialNumber || '--'} / {props.copyCount || '--'}</p>
 
         <button onClick={() => {

@@ -613,3 +613,24 @@ html div.container.big {
 .invert-color {
     filter: invert(1);
 }
+
+/* The source is black on white. Subtract its luminance from a solid mask. */
+body :is(.icon-nav-robux, .rikorl-coin, .icon-robux, .icon-robux-gray,
+         .icon-robux-12x12, .icon-robux-16x16, .icon-robux-20x20,
+         .icon-robux-gray-12x12, .icon-robux-gray-16x16, .icon-robux-gray-20x20) {
+    background: var(--robux-color, #02b757) !important;
+    mask-image: linear-gradient(white, white), url('/img/rikorl-robux.png');
+    mask-mode: alpha, luminance;
+    mask-composite: exclude;
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+}
+body .icon-nav-robux {
+    background-color: #fff !important;
+}
+body .rikorl-coin {
+    width: 12px !important;
+}
+body [class*="icon-robux-gray"] {
+    background-color: #858585 !important;
+}
