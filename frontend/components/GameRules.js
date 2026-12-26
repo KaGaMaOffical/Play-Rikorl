@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import authentication from '../stores/authentication'
 import s from './develop/studio.module.css'
 
-export default function GameRules(){
+export default function GameRules({onEntry=false}){
  const {userId}=authentication.useContainer()
  const ref=useRef()
  const [agreed,check]=useState(false)
@@ -10,14 +10,14 @@ export default function GameRules(){
  useEffect(()=>{
   if(!userId)return
   check(false)
-  try{if(localStorage.getItem(key)==='yes')return}catch{}
+  try{if(!onEntry&&localStorage.getItem(key)==='yes')return}catch{}
   const dialog=ref.current
   dialog.showModal()
   return ()=>dialog.close()
- },[key])
- return <dialog ref={ref} className={s.rules} aria-labelledby="rules-title" onCancel={e=>{e.preventDefault();window.location.assign('/home')}}>
+ },[key,onEntry])
+ return <dialog id="game-rules" ref={ref} className={s.rules} aria-labelledby="rules-title" onCancel={e=>{e.preventDefault();window.location.assign('/home')}}>
  <h2 id="rules-title">Game Rules</h2>
- <ul><li>No advertising Robux, free items or giveaways in game names or descriptions</li>
+ <ul><li>No advertising Rikbux, free items or giveaways in game names or descriptions</li>
  <li>No scams or fake giveaways</li><li>No AFK-based games</li>
  <li>No NSFW or offensive games, names or thumbnails</li>
  <li>No games centered on controversies</li>

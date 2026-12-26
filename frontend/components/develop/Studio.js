@@ -22,7 +22,7 @@ export default function Studio({id,groups}){
  <a className={s.selected} href="/develop">▰　Creations</a>
  <a href="/develop?classic=1">More tools</a><a href="/home">Rikorl.com</a></aside>
  {!hidden&&<nav><b>Creations</b>{tabs.map((name,n)=><a key={name} className={tab===n?s.selected:''} href={'/develop?View='+[0,2,10][n]}>{name}</a>)}</nav>}
- <section><header><button aria-label="Toggle navigation" onClick={()=>collapse(!hidden)}>☰</button><h1>{tabs[tab]}</h1><span>{username}</span></header>
+ <section><header><button aria-label="Toggle navigation" onClick={()=>collapse(!hidden)}>☰</button><h1>{tabs[tab]}</h1><button onClick={()=>document.getElementById('game-rules')?.showModal()}>Game Rules</button><span>{username}</span></header>
  {tab===1&&<><b className={s.pill}>Classics</b><p>Classic Type</p></>}
  <div className={s.tools}>
  {tab!==1&&<input type="search" placeholder="Search" aria-label="Search creations" value={q} onChange={e=>search(e.target.value)}/>}

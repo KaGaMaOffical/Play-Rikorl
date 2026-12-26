@@ -11,7 +11,7 @@ const DevelopPage = props => {
   const id = t.string(router.query['View']);
 
   return <LibraryStore.Provider>
-    <GameRules />
+    <GameRules onEntry={!router.query.View && !router.query.classic} />
     <Develop modern={+year>=2021 && !router.query.classic} id={parseInt(id, 10) || 0} />
   </LibraryStore.Provider>
 }
