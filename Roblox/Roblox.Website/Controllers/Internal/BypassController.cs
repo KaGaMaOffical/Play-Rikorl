@@ -520,7 +520,7 @@ namespace Roblox.Website.Controllers
                 IsSetPasswordNotificationEnabled = false,
                 ChangePasswordRequiresTwoStepVerification = false,
                 ChangeEmailRequiresTwoStepVerification = false,
-                UserEmail = "korone@pekora.zip",
+                UserEmail = "user@rikorl",
                 UserEmailMasked = true,
                 UserEmailVerified = true,
                 CanHideInventory = true,
