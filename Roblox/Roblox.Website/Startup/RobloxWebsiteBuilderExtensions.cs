@@ -40,7 +40,12 @@ public static class RobloxWebsiteBuilderExtensions
         Roblox.Configuration.AdminBundleDirectory = options.Directories.AdminBundle;
         Roblox.Configuration.EconomyChatBundleDirectory = options.Directories.EconomyChatBundle;
         Roblox.Configuration.BaseUrl = options.BaseUrl;
-        Roblox.Configuration.ShortBaseUrl = options.BaseUrl.Replace("https", "http").Replace("http://www.", "");
+        var host = Uri.TryCreate(options.BaseUrl, UriKind.Absolute, out var siteUri)
+            ? siteUri.Host
+            : options.BaseUrl.Split('/')[0].Split(':')[0];
+        Roblox.Configuration.ShortBaseUrl = host.StartsWith("www.", StringComparison.OrdinalIgnoreCase)
+            ? host[4..]
+            : host;
         Roblox.Configuration.HCaptchaPublicKey = options.HCaptcha.Public;
         Roblox.Configuration.HCaptchaPrivateKey = options.HCaptcha.Private;
         Roblox.Configuration.IsCdnEnabled = options.IsCdnEnabled;
