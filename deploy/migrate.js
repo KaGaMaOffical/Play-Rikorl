@@ -4,7 +4,15 @@ const config = require('/app/knexfile.js');
 
 // Render Postgres uses a cert node-postgres doesn't trust — disable verification.
 if (config.connection && typeof config.connection === 'string') {
-  config.connection = { connectionString: config.connection, ssl: { rejectUnauthorized: false } };
+  const u = new URL(config.connection);
+  config.connection = {
+    host: u.hostname,
+    port: Number(u.port) || 5432,
+    user: decodeURIComponent(u.username),
+    password: decodeURIComponent(u.password),
+    database: u.pathname.replace(/^\//, ''),
+    ssl: { rejectUnauthorized: false },
+  };
 } else if (config.connection) {
   config.connection.ssl = { rejectUnauthorized: false };
 }
