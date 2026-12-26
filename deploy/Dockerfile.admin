@@ -12,6 +12,7 @@ COPY --from=build /src/Roblox/Roblox.Libraries/StudioScripts ./Roblox/Roblox.Lib
 COPY --from=build /src/Roblox/Roblox.Rendering/internalscripts ./Roblox/Roblox.Rendering/internalscripts
 COPY --from=build /src/admin/public ./admin/public
 COPY --from=build /src/api ./api
+RUN mkdir -p /app/api/public/images/Thumbnails /app/api/public/images/Groups /app/api/storage /app/api/asset /app/economy-chat/build /app/RCCService
 ENV ASPNETCORE_URLS=http://0.0.0.0:10000
 EXPOSE 10000
 CMD ["sh", "-c", "dotnet ${ASSEMBLY_NAME}.dll"]

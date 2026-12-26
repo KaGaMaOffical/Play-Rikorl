@@ -1,0 +1,18 @@
+// Render migrations runner: programmatic knex (avoids CLI/config validation issues).
+const knexFactory = require('knex');
+const config = require('/app/knexfile.js');
+
+console.log('[migrate] client=' + config.client + ' db=' + (config.connection && config.connection.database ? config.connection.database : config.connection));
+
+const knex = knexFactory(config);
+knex.migrate
+  .latest()
+  .then((result) => {
+    console.log('[migrate] done, applied:', Array.isArray(result) ? result[1].length : result);
+    return knex.destroy();
+  })
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error('[migrate] FAILED:', err && err.message ? err.message : err);
+    process.exit(1);
+  });

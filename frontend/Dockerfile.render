@@ -7,7 +7,7 @@ RUN npm ci
 
 COPY . .
 
-RUN cp config.render.json config.json && npm run build && npm prune --omit=dev
+RUN cp config.render.json config.json && npm run build
 
 ENV NODE_ENV=production
 ENV PORT=3000
