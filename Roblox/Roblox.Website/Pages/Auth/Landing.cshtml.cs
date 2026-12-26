@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using DSharpPlus.Entities;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Roblox.Dto.Users;
 using Roblox.Libraries.Captcha;
 using Roblox.Libraries.DiscordApi;
@@ -11,18 +12,33 @@ using Roblox.Models.Users;
 using Roblox.Services;
 using Roblox.Services.App.FeatureFlags;
 using Roblox.Services.Exceptions;
+using Roblox.Website.Services;
+using Roblox.Website.Startup;
 using ControllerBase = Roblox.Website.Controllers.ControllerBase;
 
 namespace Roblox.Website.Pages.Auth;
 
 public class Landing : RobloxPageModel
 {
+    private readonly DiscordSignupNotifier _discordSignupNotifier;
+    private readonly bool _requireDiscordSignupVerification;
+
+    public Landing(
+        DiscordSignupNotifier discordSignupNotifier,
+        IOptions<RobloxWebsiteOptions> websiteOptions)
+    {
+        _discordSignupNotifier = discordSignupNotifier;
+        _requireDiscordSignupVerification = websiteOptions.Value.Discord.RequireSignupVerification;
+    }
 
     public string? loginError { get; set; }
     public string? signupError { get; set; }
     public string? signupSuccess { get; set; }
     public bool loginDisabled { get; set; }
     public bool signupDisabled { get; set; }
+    public bool showDiscordSignupVerificationPrompt => DiscordSignupPolicy.ShouldShowVerificationPrompt(
+        _requireDiscordSignupVerification,
+        discordUser != null);
     public DiscordUser? discordUser { get; set; }
     public string? discordAvatarUrl => discordUser != null && discordUser.AvatarHash != null
         ? $"https://cdn.discordapp.com/avatars/{discordUser.Id}/{discordUser.AvatarHash}.png?size=64"
@@ -263,7 +279,7 @@ public class Landing : RobloxPageModel
             return Page();
         }
 
-        if (discordAccessToken == null || discordUser == null)
+        if (!DiscordSignupPolicy.CanSignup(_requireDiscordSignupVerification, discordUser != null))
         {
             signupError = "Please verify your Discord account to sign up.";
             return Page();
@@ -320,7 +336,7 @@ public class Landing : RobloxPageModel
             return Page();
         }
 
-        if (await services.users.CheckDuplicateDiscord(discordUser.Id.ToString()))
+        if (discordUser != null && await services.users.CheckDuplicateDiscord(discordUser.Id.ToString()))
         {
             signupError = "There was already an account made with this Discord account. Please try to login instead.";
             return Page();
@@ -353,9 +369,9 @@ public class Landing : RobloxPageModel
             {
                 about = "Signed up",
                 socialPresence = "",
-                discordId = discordUser.Id.ToString(),
-                discordUsername = discordUser.Username,
-                isVerified = true,
+                discordId = discordUser?.Id.ToString(),
+                discordUsername = discordUser?.Username,
+                isVerified = discordUser != null,
                 verifiedUrl = null,
                 verifiedId = null,
                 verificationPhrase = "",
@@ -399,6 +415,11 @@ public class Landing : RobloxPageModel
         {
             var asset = await services.assets.CreatePlace(createdUser.userId, signupUsername, CreatorType.User, createdUser.userId);
             await services.games.CreateUniverse(asset.placeId);
+        }
+
+        if (discordUser != null)
+        {
+            await _discordSignupNotifier.NotifyAsync(discordUser.Username, signupUsername!, DateTimeOffset.UtcNow);
         }
 
         HttpContext.Response.Cookies.Delete("PEKORA-DISCORD");

@@ -99,7 +99,9 @@ public class WebController : ControllerBase
         }
         if (code is null)
         {
-            return Redirect($"https://discord.com/oauth2/authorize?client_id={Configuration.DiscordClientId}&response_type=code&redirect_uri={Configuration.DiscordApplicationCallback}&scope=identify+guilds.join");
+            return Redirect(DiscordOAuthRequestBuilder.BuildApplicationAuthorizationUrl(
+                Configuration.DiscordClientId,
+                Configuration.DiscordApplicationCallback));
         }
         var discordApi = await DiscordApi.CreateFromOAuthCode(code, Configuration.DiscordApplicationCallback);
         if (discordApi == null)

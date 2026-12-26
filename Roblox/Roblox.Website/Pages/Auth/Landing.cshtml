@@ -69,7 +69,7 @@
 
     <nav class="landing-navbar">
         <a href="/welcome" class="navbar-brand"><img src="/img/rikorl-icon.png" alt="">Rikorl</a>
-        <a href="https://discord.gg/gZ2GKHPb2" target="_blank" rel="noopener noreferrer" class="btn btn-sm navbar-community-link navbar-support-btn" aria-label="Join the Rikorl Discord community (opens in a new tab)">Community Discord</a>
+        <a href="https://discord.gg/SHAymjnSN" target="_blank" rel="noopener noreferrer" class="btn btn-sm navbar-community-link navbar-support-btn" aria-label="Join the Rikorl Discord community (opens in a new tab)">Community Discord</a>
         <button id="openLoginModal" class="btn btn-sm custom-btn-primary fw-bold ms-auto">Log In</button>
     </nav>
 
@@ -84,21 +84,21 @@
             <h2 class="fs-5 fw-bold text-center mb-2">Create account</h2>
             <p class="text-center text-muted small mb-3">Join the community and start playing.</p>
 
-            @if (Model.discordUser == null) {
+            @if (Model.showDiscordSignupVerificationPrompt) {
                 <a href="/api/discordapplicationcallback" class="btn btn-primary w-100 mb-3 fw-bold" style="background-color: #5865f2; border: none;">
                     <i class="bi bi-discord"></i> Verify with Discord
                 </a>
                 <p class="text-muted text-center" style="font-size:11px;">Discord verification is required for new accounts.</p>
-            } else {
-                <div class="d-flex align-items-center gap-2 mb-3 p-2 rounded" style="background:rgba(88,101,242,0.12);border:1px solid rgba(88,101,242,0.35);">
+            } else if (Model.discordUser != null) {
+                <div class="d-flex align-items-center gap-2 mb-3 p-2 rounded" role="status" aria-live="polite" aria-label="Verified Discord profile" style="background:rgba(88,101,242,0.12);border:1px solid rgba(88,101,242,0.35);">
                     @if (Model.discordAvatarUrl != null) {
                         <img src="@Model.discordAvatarUrl" width="40" height="40" class="rounded-circle flex-shrink-0" alt="avatar">
                     } else {
                         <div class="rounded-circle flex-shrink-0 d-flex align-items-center justify-content-center" style="width:40px;height:40px;background:#5865f2;color:white;font-weight:bold;font-size:16px;">@Model.discordUser.Username[0].ToString().ToUpper()</div>
                     }
                     <div class="flex-grow-1 overflow-hidden">
-                        <div class="fw-bold text-dark text-truncate" style="font-size:14px;">@@@Model.discordUser.Username</div>
-                        <div class="text-muted text-truncate" style="font-size:12px;">ID: @Model.discordUser.Id</div>
+                        <div class="fw-bold text-light text-truncate" style="font-size:14px;">@@@Model.discordUser.Username</div>
+                        <div class="text-muted text-truncate" style="font-size:12px;">Discord account verified</div>
                     </div>
                     <span class="badge" style="background:#57f287;color:#1a1a1a;font-size:11px;">Verified</span>
                 </div>

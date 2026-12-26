@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Formatters;
 using Microsoft.OpenApi;
 using Roblox;
 using Roblox.Dto.Users;
+using Roblox.Libraries.DiscordApi;
 using Roblox.Rendering;
 using Roblox.Services;
 using Roblox.Services.App.FeatureFlags;
@@ -11,6 +12,7 @@ using Roblox.Web.Infrastructure.Extensions;
 using Roblox.Website.ExceptionHandlers;
 using Roblox.Website.HostedServices;
 using Roblox.Website.Middleware;
+using Roblox.Website.Services;
 
 namespace Roblox.Website.Startup;
 
@@ -59,7 +61,9 @@ public static class RobloxWebsiteBuilderExtensions
         Roblox.Configuration.DiscordBotToken = options.Discord.BotToken;
         Roblox.Configuration.DiscordLogChannelId = options.Discord.LogChannelId;
         Roblox.Configuration.DiscordLockChannelId = options.Discord.LockChannelId;
-        Roblox.Configuration.DiscordApplicationCallback = options.BaseUrl + options.Discord.ApplicationCallback;
+        Roblox.Configuration.DiscordApplicationCallback = DiscordOAuthRequestBuilder.ResolveApplicationCallbackUri(
+            options.BaseUrl,
+            options.Discord.ApplicationCallback);
         Roblox.Configuration.DiscordLoginCallback = options.BaseUrl + options.Discord.LoginCallback;
         Roblox.Configuration.DiscordLinkCallback = options.BaseUrl + options.Discord.LinkCallback;
         Roblox.Configuration.LeakCheckApiKey = options.LeakCheckApiKey;
@@ -116,6 +120,14 @@ public static class RobloxWebsiteBuilderExtensions
         services.AddRobloxTelemetry(configuration, "Roblox.Website", environment.EnvironmentName);
         services.AddRazorPages();
         services.AddRobloxWebInfrastructure(configuration);
+        services.AddHttpClient<DiscordSignupNotifier>(client =>
+                client.Timeout = TimeSpan.FromSeconds(5))
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = false,
+                UseCookies = false,
+            })
+            .RemoveAllLoggers();
         services.AddSingleton<Roblox.EconomyChat.ChatService>();
         services.AddRequestDecompression();
         services.AddControllers(options =>
