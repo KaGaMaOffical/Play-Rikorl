@@ -91,7 +91,7 @@ const LoginModal = props => {
         <div className='col-6'>
           <button className={`btn ${s.btnSecondary} ${s.btn}`} onClick={(e) => {
             e.preventDefault();
-            window.location.href = '/login?signup=1';
+            window.location.href = '/welcome';
           }}>Sign up</button>
         </div>
       </div>

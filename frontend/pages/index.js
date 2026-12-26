@@ -7,7 +7,7 @@ const IndexPage = props => {
     if (auth.isAuthenticated) {
       window.location.href = '/home';
     } else if (!auth.isPending) {
-      window.location.href = '/login';
+      window.location.href = '/welcome';
     }
   }, [auth.isAuthenticated, auth.isPending]);
 

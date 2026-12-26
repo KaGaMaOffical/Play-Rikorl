@@ -61,7 +61,7 @@ const LoginArea = props => {
           <p className={s.text}>
             <a className={s.link} onClick={(e) => {
               e.preventDefault();
-              window.location.href = '/login';
+              window.location.href = '/welcome?mode=login';
             }}>
               Login
             </a>
@@ -70,7 +70,7 @@ const LoginArea = props => {
         </div>
         <div className='col-6'>
           <p className={s.text}>
-            <a className={`${s.link} ${s.signupLink}`} href='/login?signup=1'>
+            <a className={`${s.link} ${s.signupLink}`} href='/welcome'>
               Sign Up
             </a>
           </p>
