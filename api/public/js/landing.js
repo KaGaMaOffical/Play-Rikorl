@@ -51,16 +51,46 @@ function showRobotCheck(formEl, hiddenField) {
     }
 }
 
-document.getElementById('signupSubmitBtn').addEventListener('click', function () {
-    showRobotCheck(
-        document.getElementById('signupForm'),
-        document.getElementById('signupCaptchaResponse')
-    );
+const signup = document.getElementById('signupForm');
+const login = document.getElementById('loginForm');
+const confirmation = document.getElementById('signup-ask');
+
+function verifyForm(form, id) {
+    if (!window.turnstile) {
+        window.alert('The security check is still loading. Please try again in a moment.');
+        return;
+    }
+    showRobotCheck(form, document.getElementById(id));
+}
+
+signup.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!confirmation) return;
+    confirmation.returnValue = '';
+    confirmation.showModal();
+});
+confirmation?.addEventListener('close', () => {
+    if (confirmation.returnValue === 'agree') verifyForm(signup, 'signupCaptchaResponse');
+    else signup.elements.signupUsername.focus();
+});
+login.addEventListener('submit', event => {
+    event.preventDefault();
+    verifyForm(login, 'loginCaptchaResponse');
 });
 
-document.getElementById('loginSubmitBtn').addEventListener('click', function () {
-    showRobotCheck(
-        document.getElementById('loginForm'),
-        document.getElementById('loginCaptchaResponse')
-    );
-});
+for (const field of [signup.elements.signupPassword, login.elements.loginPassword]) {
+    const wrap = document.createElement('div');
+    wrap.className = 'password-wrap';
+    field.before(wrap);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'reveal bi bi-eye';
+    button.setAttribute('aria-label', 'Show password');
+    button.addEventListener('click', () => {
+        const show = field.type === 'password';
+        field.type = show ? 'text' : 'password';
+        button.className = show ? 'reveal bi bi-eye-slash' : 'reveal bi bi-eye';
+        button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+    wrap.append(field, button);
+}

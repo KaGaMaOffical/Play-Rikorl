@@ -65,10 +65,13 @@
         .notice-ok:disabled{background:#d0d9fb20;opacity:.5}
         .notice-ok:enabled:hover{background:#4870ff}
         body:has(.notice[open]){overflow:hidden}
+        .password-wrap{position:relative}
+        .password-wrap input{padding-right:48px}
+        .reveal{position:absolute;inset:0 0 0 auto;width:44px;color:white;background:transparent;border:0}
     </style>
 </head>
 <body>
-    <div class="art"><div class="caption"><strong>Find your next adventure.</strong>Bring your friends along on Rikorl.</div></div>
+    <div class="art"><div class="caption"><strong>Your next favorite game is here.</strong>Jump in with friends on Rikorl.</div></div>
     <div class="panel">
         <header>
             <a class="brand" href="/welcome"><img src="/img/rikorl-icon.png" alt="">RIKORL</a>
@@ -76,7 +79,7 @@
         </header>
         <main>
             <h1>Create account</h1>
-            <p>Play, build, and hang out with friends on Rikorl.</p>
+            <p>Play, create, and hang out with your friends.</p>
 <form method="post" id="signupForm">
                 <input type="hidden" name="formAction" value="signup">
                 <input type="hidden" name="cf-turnstile-response" id="signupCaptchaResponse">
@@ -84,13 +87,13 @@
                 @if (Model.signupError != null) { <p class="text-danger small">@Model.signupError</p> }
 
                 <label for="signupUsername">Username</label>
-                <input type="text" name="signupUsername" id="signupUsername" autocomplete="username" class="form-control mb-2" placeholder="Choose a username" required @(Model.signupDisabled ? "disabled" : "")>
+                <input type="text" name="signupUsername" id="signupUsername" autocomplete="username" class="form-control mb-2" placeholder="Don't use your real name" required @(Model.signupDisabled ? "disabled" : "")>
                 <label for="signupPassword">Password</label>
                 <input type="password" name="signupPassword" id="signupPassword" autocomplete="new-password" class="form-control mb-2" placeholder="At least 8 characters" required @(Model.signupDisabled ? "disabled" : "")>
                 <label for="signupConfirmPassword">Confirm password</label>
                 <input type="password" name="signupConfirmPassword" id="signupConfirmPassword" autocomplete="new-password" class="form-control mb-3" placeholder="Confirm Password" required @(Model.signupDisabled ? "disabled" : "")>
 
-                <div class="d-flex justify-content-center"><button type="button" id="signupSubmitBtn" class="btn btn-sm fw-bold signup-submit @(Model.signupDisabled ? "btn-secondary disabled" : "custom-btn-primary")" @(Model.signupDisabled ? "disabled" : "")>
+                <div class="d-flex justify-content-center"><button type="submit" id="signupSubmitBtn" class="btn btn-sm fw-bold signup-submit @(Model.signupDisabled ? "btn-secondary disabled" : "custom-btn-primary")" @(Model.signupDisabled ? "disabled" : "")>
                     Sign Up
                 </button></div>
             </form>
@@ -119,10 +122,10 @@
                 <input type="hidden" name="formAction" value="login">
                 <input type="hidden" name="cf-turnstile-response" id="loginCaptchaResponse">
                 @Html.AntiForgeryToken()
-                <input type="text" name="loginUsername" placeholder="Username" class="form-control mb-2" value="@Model.loginUsername" @(Model.loginDisabled ? "disabled" : "")>
-                <input type="password" name="loginPassword" placeholder="Password" class="form-control mb-2" @(Model.loginDisabled ? "disabled" : "")>
-                <input type="text" name="loginTotpCode" placeholder="2FA Code (Optional)" class="form-control mb-3" @(Model.loginDisabled ? "disabled" : "")>
-                <button type="button" id="loginSubmitBtn" class="btn w-100 fw-bold custom-btn-primary @(Model.loginDisabled ? "disabled" : "")" @(Model.loginDisabled ? "disabled" : "")>Log In</button>
+                <input type="text" name="loginUsername" autocomplete="username" required placeholder="Username" class="form-control mb-2" value="@Model.loginUsername" @(Model.loginDisabled ? "disabled" : "")>
+                <input type="password" name="loginPassword" autocomplete="current-password" required placeholder="Password" class="form-control mb-2" @(Model.loginDisabled ? "disabled" : "")>
+                <input type="text" name="loginTotpCode" autocomplete="one-time-code" inputmode="numeric" placeholder="2FA Code (Optional)" class="form-control mb-3" @(Model.loginDisabled ? "disabled" : "")>
+                <button type="submit" id="loginSubmitBtn" class="btn w-100 fw-bold custom-btn-primary @(Model.loginDisabled ? "disabled" : "")" @(Model.loginDisabled ? "disabled" : "")>Log In</button>
             </form>
             <div class="mt-2 text-center" style="font-size:12px;">
                 <a href="/auth/password-reset" class="text-muted">Forgot Password?</a>
@@ -144,7 +147,18 @@
 
     <div id="landing-config" data-sitekey="@Model.siteKey" data-autoopenlogin="@(Model.loginError != null || ViewContext.HttpContext.Request.Query["mode"] == "login" ? "true" : "false")" style="display:none;"></div>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-    <script src="/js/landing.js" defer></script>
+    <script src="/js/landing.js?v=rikorl3" defer></script>
+    <dialog id="signup-ask" class="notice" aria-labelledby="signup-ask-title">
+        <h2 id="signup-ask-title">Before you sign up</h2>
+        <div class="notice-body">
+            <p>Use a unique password for Rikorl. Never enter your Roblox password here.</p>
+            <p>Check that your username doesn't reveal your name, school, or anything else that could identify you.</p>
+        </div>
+        <form method="dialog" class="d-flex flex-wrap gap-2 mt-4">
+            <button class="btn secondary flex-grow-1" value="edit" autofocus>I need to change something</button>
+            <button class="btn custom-btn-primary flex-grow-1" value="agree">I agree to all</button>
+        </form>
+    </dialog>
     <dialog class="notice" id="notice" aria-labelledby="notice-title" aria-describedby="notice-body">
         <h2 id="notice-title">Before you continue</h2>
         <div class="notice-body" id="notice-body" data-nosnippet>
