@@ -114,16 +114,33 @@ public class AccountInformationControllerV1 : ControllerBase
         await services.accountInformation.SetUserAvatarPageStyle(safeUserSession.userId, request.avatarPageStyle);
     }
 
+    private static async Task<string> ReadAudience(long id)
+    {
+        var value = await Roblox.Services.Cache.distributed.StringGetAsync($"rikorl:social-audience:{id}");
+        return string.IsNullOrEmpty(value) ? "NoOne" : value;
+    }
+
+    private async Task<bool> CanViewLinks(long owner, long viewer, string audience)
+    {
+        if (owner == viewer || audience == "Everyone") return true;
+        if (audience is not ("Friends" or "Following" or "Followers")) return false;
+        if (await services.friends.AreAlreadyFriends(owner, viewer)) return true;
+        if (audience == "Friends") return false;
+        if (await services.friends.IsOneFollowingTwo(owner, viewer)) return true;
+        return audience == "Followers" && await services.friends.IsOneFollowingTwo(viewer, owner);
+    }
+
     [HttpGet("promotion-channels")]
     [HttpGetBypass("/v1/promotion-channels")]
     public async Task<dynamic> GetPromotionChannels(bool alwaysReturnUrls) {
-        var conn = await services.accountInformation.GetUserConnections(safeUserSession.userId);
+        var audience = await ReadAudience(safeUserSession.userId);
+        var conn = await services.accountInformation.GetUserConnections(safeUserSession.userId) ?? new UserConnections();
         var discordUrl = alwaysReturnUrls && conn.discord != null && IsDigits(conn.discord)
             ? "https://discord.com/users/" + conn.discord
             : conn.discord != null ? "@" + conn.discord : null;
         return new
         {
-            promotionChannelsVisibilityPrivacy = "NoOne",
+            promotionChannelsVisibilityPrivacy = audience,
             twitter = conn.twitter != null
                 ? (alwaysReturnUrls ? "https://x.com/" : "@") + conn.twitter
                 : null,
@@ -155,14 +172,16 @@ public class AccountInformationControllerV1 : ControllerBase
     [HttpGet("users/{userId:long}/promotion-channels")]
     [HttpGetBypass("/v1/users/{userId:long}/promotion-channels")]
     public async Task<dynamic> GetPromotionChannelsFromUserId(long userId, bool alwaysReturnUrls = false) {
-        var _ = safeUserSession.userId; // confirm user is logged in
+        var viewer = safeUserSession.userId;
+        var audience = await ReadAudience(userId);
+        if (!await CanViewLinks(userId, viewer, audience)) return new {};
         var conn = await services.accountInformation.GetUserConnections(userId) ?? new UserConnections();
         var discordUrl = alwaysReturnUrls && conn.discord != null && IsDigits(conn.discord)
             ? "https://discord.com/users/" + conn.discord
             : conn.discord != null ? "@" + conn.discord : null;
         return new
         {
-            promotionChannelsVisibilityPrivacy = "NoOne",
+            promotionChannelsVisibilityPrivacy = audience,
             twitter = conn.twitter != null
                 ? (alwaysReturnUrls ? "https://x.com/" : "@") + conn.twitter
                 : null,
@@ -193,7 +212,7 @@ public class AccountInformationControllerV1 : ControllerBase
 
     [HttpPost("promotion-channels")]
     [HttpPostBypass("/v1/promotion-channels")]
-    public async Task<dynamic> SetPromotionChannels([Required, FromBody] UserConnections conn)
+    public async Task<dynamic> SetPromotionChannels([Required, FromBody] UserConnections conn, [FromQuery] string? audience = null)
     {
         // there's prob a better way to do this, maybe a dictionary with a regex of each connection or something
         if (conn == null)
@@ -247,7 +266,12 @@ public class AccountInformationControllerV1 : ControllerBase
         )
             throw new BadRequestException(14, "ROBLOX handle is invalid.");
         
+        if (audience != null && audience is not ("Everyone" or "Followers" or "Following" or "Friends" or "NoOne"))
+            throw new BadRequestException(1, "Invalid visibility.");
+        var key = $"rikorl:social-audience:{safeUserSession.userId}";
+        if (audience != null) await Roblox.Services.Cache.distributed.StringSetAsync(key, "NoOne");
         await services.accountInformation.SetUserConnections(safeUserSession.userId, conn);
+        if (audience != null) await Roblox.Services.Cache.distributed.StringSetAsync(key, audience);
         return new {};
     }
 

@@ -3,7 +3,7 @@ const themeType = {
     obc2019: 'obc2019',
     bliss: 'bliss',
     light: 'light',
-    default: 'light',
+    default: 'dark',
 }
 
 const themeColor = {
@@ -70,6 +70,7 @@ const getTheme = () => {
     if (!isLocalStorageAvailable) return themeType.default;
     
     let value = localStorage.getItem('rbx_theme_v1');
+    if (value === 'system') return window.matchMedia('(prefers-color-scheme: light)').matches ? themeType.light : themeType.dark;
     // validate
     if (typeof value !== 'string' || !Object.getOwnPropertyNames(themeType).includes(value)) return themeType.default;
     return themeType[value];

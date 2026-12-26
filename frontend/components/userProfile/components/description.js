@@ -101,7 +101,7 @@ const Description = props => {
         <div className='col-12'>
             <div className={`marginStuff ${cardStyles.card}`}>
                 <p className={s.body}>
-                    {store.userInfo && store.userInfo.description}
+                    {!props.hideBio && store.userInfo && store.userInfo.description}
                 </p>
                 <div className='divider-top me-4 ms-4'></div>
                 <div className='flex'>

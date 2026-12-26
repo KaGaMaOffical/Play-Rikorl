@@ -43,6 +43,8 @@ const Favorites = props => {
   }, [userId]);
 
   //if (favorites === null || favorites.length === 0) return null;
+  if (props.modern) return <section><h2><a href={`/users/${userId}/favorites`} style={{color:"inherit"}}>Favorites <span aria-hidden="true">›</span></a></h2>
+    {favorites?.length>0 && <GameRow games={favorites}/>}</section>;
   return <div className='flex marginStuff'>
     <div className='col-10'>
       <Subtitle>Favorite Games</Subtitle>

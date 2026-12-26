@@ -1,3 +1,4 @@
+import m from "../modern.module.css";
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { createUseStyles } from "react-jss";
@@ -347,6 +348,27 @@ const ProfileHeader = props => {
     }
   }
   
+  if (props.modern) {
+    const user = "/users/" + store.userId;
+    const stats = [["Friends",store.friends?.length],["Followers",store.followersCount],["Following",store.followingsCount],["RAP",store.userInfo.inventoryRap]];
+    return <>
+      <div className={m.identity}>
+        <div className={m.portrait}><PlayerHeadshot id={store.userId} name={store.username}/>
+          {status && <div className={m.presence}><Activity relative={false} {...status}/></div>}
+        </div>
+        <div className={m.name}><h1>{store.username} {verified && <span className="icon-verified"/>}</h1>@{store.username}</div>
+        <div className={m.actions}>
+          {!showButtons ? <><a href="/My/Avatar">Edit avatar</a><a href="/My/Account">Edit profile</a></> :
+            <><FriendButton/><MessageButton/>{status?.userPresenceType==="InGame" && <JoinButton placeId={status.rootPlaceId}/>}</>}
+          <details className={m.options}><summary aria-label="More profile options">•••</summary><div>
+            {dropdownOptions?.filter(v=>v.name!=="Update Status").map(v=><a key={v.name} href={v.url || "#"} onClick={v.onClick}>{v.name}</a>)}
+          </div></details>
+        </div>
+      </div>
+      <div className={m.stats}>{stats.map(([label,value])=>
+        <a key={label} href={label==="RAP"?"/internal/collectibles?userId="+store.userId:user+"/friends#!"+label.toLowerCase()}>{value?.toLocaleString() ?? "–"} {label}</a>)}</div>
+    </>;
+  }
   return <div className={`flex ${s.profileHeaderContainer}`}>
     <div className='col-12'>
       <div className={`card ${cardStyles.card}`}>

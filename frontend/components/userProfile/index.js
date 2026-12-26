@@ -1,3 +1,5 @@
+import {useLayoutYear} from "../../lib/layoutYear";
+import modern from "./modern.module.css";
 import React, { useEffect } from "react";
 import { createUseStyles } from "react-jss";
 import NotFoundPage from "../../pages/404";
@@ -35,6 +37,9 @@ const useStyles = createUseStyles({
 
 const UserProfile = props => {
     const s = useStyles();
+    const [year] = useLayoutYear();
+    const [tab, setTab] = React.useState("About");
+    const [expanded, expand] = React.useState(false);
     const store = UserProfileStore.useContainer();
     const auth = AuthenticationStore.useContainer();
     
@@ -53,6 +58,26 @@ const UserProfile = props => {
     if (store.userInfo.isBanned)
         return <NotFoundPage/>;
     
+    if (+year >= 2021) {
+        const bio = store.userInfo.description || "No bio yet";
+        const about = tab === "About";
+        return <div className={modern.profile}>
+          <Avatar key={store.userId} modern userId={store.userId} wearing={about}>
+            <ProfileHeader modern/>
+            <p className={modern.bio}>{expanded ? bio : bio.slice(0,180)}{!expanded && bio.length > 180 ? "…" : ""}</p>
+            <button className={modern.more} onClick={()=>expand(!expanded)}>{expanded ? "less" : "more"}</button>
+            {expanded && <Description hideBio/>}
+            <div className={modern.tabs}>{["About","Creations"].map(label=>
+              <button key={label} aria-pressed={tab===label} onClick={()=>setTab(label)}>{label}</button>)}</div>
+          </Avatar>
+          {about && <>
+            <Groups/>
+            <Favorites modern userId={store.userId}/>
+          </>}
+          <Creations modern/>
+          {about && <><Friends/><Collections userId={store.userId}/><RobloxBadges userId={store.userId}/><Badges userId={store.userId}/><Statistics/></>}
+        </div>;
+    }
     return <div className={`${s.container} container`}>
         <AdBanner/>
         <div className={s.profileContainer}>

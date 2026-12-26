@@ -634,3 +634,18 @@ body .rikorl-coin {
 body [class*="icon-robux-gray"] {
     background-color: #858585 !important;
 }
+
+body.rikorl-modern {
+  --rk-text:#f7f7f8; --rk-bg:#121215; --rk-card:#26282f; --rk-nav:#191b20;
+  --background-color:var(--rk-bg); --white-color:var(--rk-card);
+  --text-color-primary:var(--rk-text); --text-color-secondary:#c5c6cc; --text-color-tertiary:#d5d6da;
+  background:var(--rk-bg)!important;color:var(--rk-text);
+}
+body.rikorl-modern.rk-light {
+  --rk-text:#191b20;--rk-card:white;--rk-bg:#f3f4f6;--rk-nav:white;
+  --text-color-secondary:#52545c;--text-color-tertiary:#3c3e46;
+}
+body[data-rikorl-year="2025"] {--rk-bg:#18191d;--rk-card:#303138;--rk-nav:#23252c}
+body[data-rikorl-year="2021"] {--rk-bg:#232527;--rk-card:#393b3d;--rk-nav:#191b1d}
+body[data-rikorl-year="2016"] #stylable-nav-bar{background:#0074bd!important}
+body[data-rikorl-year="2018"] #stylable-nav-bar{background:#e2231a!important}

@@ -24,7 +24,7 @@ export const getUserConnections = ({ userId, returnUrls = false }) => {
  * @returns {Promise<void>}
  */
 export const setUserConnections = ({ connections }) => {
-  return request('POST', getFullUrl('accountinformation', `/v1/promotion-channels`), connections);
+  return request('POST', getFullUrl('accountinformation', `/v1/promotion-channels?audience=${encodeURIComponent(connections.promotionChannelsVisibilityPrivacy || "NoOne")}`), connections);
 }
 
 /**

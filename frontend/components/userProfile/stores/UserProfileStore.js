@@ -48,7 +48,7 @@ const UserProfileStore = createContainer(() => {
         while (attempts <= 10 && userAv3D === null) {
             let thumbnail = await multiGetUserThumbnails3D({userIds: [userId]})
                 .then(result => result[0]);
-            if (thumbnail.state === "Completed" && typeof thumbnail.imageUrl === "string") {
+            if (thumbnail?.state === "Completed" && typeof thumbnail.imageUrl === "string") {
                 /** @type Thumbnail3D */
                 let thumb = (await request("GET", thumbnail.imageUrl)).data;
                 if (thumb?.textures?.length && thumb.textures.length > 0) {
@@ -82,10 +82,10 @@ const UserProfileStore = createContainer(() => {
             getUserStatus({ userId }).then(setStatus);
         getFollowersCount({ userId }).then(setFollowersCount);
         getFollowingsCount({ userId }).then(setFollowingsCount);
-        getFriends({ userId }).then(setFriends);
-        getUserGroups({ userId }).then(setGroups);
+        getFriends({ userId }).then(data => setFriends(Array.isArray(data) ? data : []));
+        getUserGroups({ userId }).then(data => setGroups(Array.isArray(data) ? data.filter(v => v?.group) : []));
         getUserGames({ userId, cursor: '' }).then(d => {
-            setCreatedGames(d.data);
+            setCreatedGames(Array.isArray(d?.data) ? d.data.filter(v=>v?.rootPlace) : []);
         });
         isAuthenticatedUserFollowingUserId({
             userId,
@@ -94,12 +94,12 @@ const UserProfileStore = createContainer(() => {
         getUserConnections({ userId, returnUrls: true }).then(data => {
             if (data && typeof data === 'object' && !Array.isArray(data)) setUserConns(data);
         }).catch(() => setUserConns({}));
-        GetUserThumb3D(userId);
+        GetUserThumb3D(userId).catch(() => {});
     }, [userId]);
     
     useEffect(() => {
-        if (userAv3D === null) {
-            GetUserThumb3D(userId);
+        if (userId && userAv3D === null) {
+            GetUserThumb3D(userId).catch(() => {});
         }
     }, [userAv3D]);
     

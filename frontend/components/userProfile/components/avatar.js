@@ -1,3 +1,5 @@
+import m from "../modern.module.css";
+import {getItemDetails} from "../../../services/catalog";
 import { useEffect, useRef, useState } from "react";
 import { createUseStyles } from "react-jss"
 import { getAvatar } from "../../../services/avatar";
@@ -82,6 +84,7 @@ const Avatar = props => {
     const s = useAvatarStyles();
     const buttonStyles = useButtonStyles();
     const { userId } = props;
+    const rail = useRef(null);
     const assetsLimit = 8;
     const [assets, setAssets] = useState(null);
     const [selectedAssets, setSelectedAssets] = useState(null);
@@ -102,7 +105,15 @@ const Avatar = props => {
 
         async function run() {
             let avatar = await getAvatar({ userId });
+            if (!Array.isArray(avatar?.assets)) { if(!cancelled) setAssets([]); return; }
             let assetIds = avatar.assets.map(d => d.id);
+            if (props.modern) {
+                if (cancelled) return;
+                setAssets(avatar.assets);
+                const result = await getItemDetails(assetIds).catch(()=>null);
+                if (!cancelled && result?.data?.data) setAssets(avatar.assets.map(v=>({...v,...result.data.data.find(item=>item.id===v.id)})));
+                return;
+            }
             let assetRestrictions = await getAssetRestrictions(assetIds);
             if (cancelled) return;
 
@@ -110,8 +121,8 @@ const Avatar = props => {
                 let restriction = assetRestrictions.find(d => d.assetId === asset.id);
                 return {
                     ...asset,
-                    isLimited: restriction.isLimited,
-                    isLimitedUnique: restriction.isLimitedUnique,
+                    isLimited: restriction?.isLimited,
+                    isLimitedUnique: restriction?.isLimitedUnique,
                 };
             });
             setAssets(avatarAssets);
@@ -120,7 +131,7 @@ const Avatar = props => {
             setAssetPages(Math.ceil(avatarAssets.length / assetsLimit));
         }
 
-        run().then();
+        run().catch(()=>{ if(!cancelled) setThumbType(0); });
 
         return () => {
             cancelled = true;
@@ -150,7 +161,7 @@ const Avatar = props => {
             }
         }
 
-        run().then();
+        run().catch(()=>{ if(!cancelled) setThumbType(0); });
 
         return () => {
             cancelled = true;
@@ -168,6 +179,26 @@ const Avatar = props => {
         };
     }, [store.userId]);
     
+    if (props.modern) return <>
+        <div className={m.hero}>
+          <div ref={canvasParentRef}><PlayerImage id={userId} invisible={thumbType===1} name={store.username}/></div>
+          <button onClick={()=>setThumbType(thumbType===1?0:1)}>{thumbType===1?"2D":"3D"}</button>
+        </div>
+        {props.children}
+        {props.wearing && <section className={m.wearing}><h2>Currently Wearing</h2>
+          <div className={m.rail} ref={rail}>{assets?.map(asset=>
+            <a key={asset.id} href={getItemUrl({name:asset.name,assetId:asset.id})}>
+              <div><ItemImage id={asset.id}/></div>
+              <b>{asset.name}</b>
+              <span>{asset.isForSale===false?"Off Sale":asset.price===0?"Free":asset.price!=null?asset.price.toLocaleString()+" Robux":""}</span>
+            </a>)}</div>
+          {assets?.length===0 && <p>No items equipped.</p>}
+          {assets?.length>0 && <button aria-label="More items" onClick={()=>{
+            const el=rail.current;
+            el.scrollBy({left:el.scrollLeft+el.clientWidth>=el.scrollWidth-2?-el.scrollWidth:el.clientWidth*.8,behavior:"smooth"});
+          }}>›</button>}
+        </section>}
+    </>;
     return <div className='flex marginStuff'>
         <div className='col-12'>
             <Subtitle>Currently Wearing</Subtitle>

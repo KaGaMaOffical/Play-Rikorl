@@ -74,7 +74,10 @@ const Social = () => {
 
         async function run() {
             const userCons = await getUserConnections({ userId: auth.userId });
-            if (!cancelled) setConns(userCons);
+            if (!cancelled && userCons && typeof userCons === "object") {
+                setConns(Object.fromEntries(Object.entries(userCons).map(([key,value]) =>
+                    [key, typeof value === "string" ? value.replace(/^@/, "") : value])));
+            }
         }
 
         run().then();
@@ -104,6 +107,14 @@ const Social = () => {
             </div> : null
         }
         <div className='col-12'>
+            <Subtitle>Social networks visibility</Subtitle>
+            <p>Who can see links to your social network profiles?</p>
+            <fieldset style={{background:"var(--rk-card, var(--white-color))",padding:16,borderRadius:7,marginBottom:22}}>
+              {[["Everyone","Everyone"],["Followers","Friends, followers & people I follow"],["Following","Friends & people I follow"],["Friends","Friends"],["NoOne","No one"]].map(([value,text])=>
+                <label key={value} style={{display:"flex",gap:10,alignItems:"center",padding:"6px 0",cursor:"pointer"}}>
+                  <input type="radio" name="audience" style={{width:20,height:20}} checked={conns.promotionChannelsVisibilityPrivacy===value} onChange={()=>setConns({...conns,promotionChannelsVisibilityPrivacy:value})}/>{text}
+                </label>)}
+            </fieldset>
             <Subtitle>Social Networks</Subtitle>
             <div className={cardStyles.card + ' p-3'}>
                 {
@@ -113,17 +124,11 @@ const Social = () => {
                             platform.toLowerCase() === "guilded"
                         ) return null;
                         let isDefault = true;
-                        if (value && value.startsWith("@")) {
-                            setConns(prev => ({
-                                ...prev,
-                                [platform]: value.slice(1),
-                            }));
-                        }
                         return <>
                             <p className={s.label}>{platform.toLowerCase() !== "discord" ? ConvertSocialToHuman(platform) : "Discord (can be user id)"}</p>
                             <input
                                 type="text"
-                                placeholder="e.g. @KORONE"
+                                placeholder="e.g. @Rikorl"
                                 onChange={e => {
                                     if (isSaving) return;
                                     isDefault = false;
@@ -134,7 +139,7 @@ const Social = () => {
                                 }}
                                 disabled={isSaving}
                                 className={`inputTextStyle ${IsSocialHandleInvalid(platform, value) && !value.startsWith("@") && isDefault ? "hasError" : ""} ${s.inputStyle}`}
-                                defaultValue={value ? "@" + value : null}
+                                defaultValue={value ? "@" + value : ""}
                                 maxLength={39}
                             />
                         </>

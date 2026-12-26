@@ -1,3 +1,5 @@
+import ModernSettings, {LayoutControls} from "./modern";
+import {useLayoutYear} from "../../lib/layoutYear";
 import React, { useEffect } from "react";
 import { createUseStyles } from "react-jss";
 import {getInventoryPrivacy, getTradePrivacy, getTradeValue, getPrivateMessagePrivacy} from "../../services/accountSettings";
@@ -19,6 +21,7 @@ const useStyles = createUseStyles({
 
 const MyAccount = props => {
   const s = useStyles();
+  const [year] = useLayoutYear();
 
   const store = MyAccountStore.useContainer();
   const auth = AuthenticationStore.useContainer();
@@ -37,6 +40,7 @@ const MyAccount = props => {
     
   }, [auth.userId, auth.isPending]);
   if (auth.isPending || !auth.userId) return null;
+  if (+year >= 2021) return <><ModalHandler/><ModernSettings auth={auth}/></>;
   return <div className='container ssp'>
     <ModalHandler></ModalHandler>
     <div className={'row pb-2 ' + s.settingsRow}>
@@ -44,7 +48,7 @@ const MyAccount = props => {
         <h1 className='mt-0 mb-0'>My Settings</h1>
       </div>
       <div className='col-12'>
-        <Tabs></Tabs>
+        <LayoutControls id={auth.userId}/><Tabs></Tabs>
       </div>
       <div className='col-12'>
         {store.tab === 'Account Info' ? <AccountInfo/> : null}

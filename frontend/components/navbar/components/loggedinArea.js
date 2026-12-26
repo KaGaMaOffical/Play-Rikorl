@@ -1,305 +1,78 @@
-import React, { useState } from "react";
-import { createUseStyles } from "react-jss";
+import React, { useEffect, useRef, useState } from "react";
 import { logout } from "../../../services/auth";
 import AuthenticationStore from "../../../stores/authentication";
-import Link from "../../link";
-import Dropdown2016 from "../../dropdown2016";
+import PlayerHeadshot from "../../playerHeadshot";
+import s from "./accountMenu.module.css";
 
-const useDropdownStyles = createUseStyles({
-  wrapper: {
-    width: "125px",
-    position: "absolute",
-    top: "45px",
-    right: "10px",
-    boxShadow: "0 -5px 20px rgba(25,25,25,0.15)",
-    userSelect: "none",
-    background: "white",
-  },
-  text: {
-    padding: "10px",
-    marginBottom: 0,
-    fontSize: "16px",
-    "&:hover": {
-      background: "#eaeaea",
-      borderLeft: "4px solid #0074BD",
-    },
-    "&:hover > a": {
-      marginLeft: "-4px",
-    },
-  },
-});
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 
-const SettingsDropdown = (props) => {
-  const authStore = AuthenticationStore.useContainer();
-  const s = useDropdownStyles();
-  return (
-    <div className={s.wrapper}>
-      <p className={`${s.text}`}>
-        <Link href="/My/Account">
-          <a className="">Settings</a>
-        </Link>
-      </p>
-      <p className={`${s.text}`}>
-        <Link href="/help">
-          <a className="">Help</a>
-        </Link>
-      </p>
-      <p className={`${s.text}`}>
-        <a
-          onClick={(e) => {
-            e.preventDefault();
-            logout().then(() => {
-              window.location.reload();
-            });
-          }}
-          className=""
-        >
-          Logout
-        </a>
-      </p>
-    </div>
-  );
-};
+function Bell() {
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M10.5 3a1.5 1.5 0 0 1 3 0v.3A7 7 0 0 1 19 10v3.1l1.8 2.9a1.3 1.3 0 0 1-1.1 2H4.3a1.3 1.3 0 0 1-1.1-2L5 13.1V10a7 7 0 0 1 5.5-6.7zM9.3 19.5h5.4a2.7 2.7 0 0 1-5.4 0"/>
+  </svg>;
+}
 
-const useLoginAreaStyles = createUseStyles({
-  linkContainer: {
-    display: "flex",
-    margin: 0,
-    marginRight: "20px",
-    paddingLeft: '12px',
-    paddingRight: '12px',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    "&:before": {
-      content: '""',
-      display: "table",
-    },
-    "&:after": {
-      content: '""',
-      display: "table",
-      clear: "both",
-    },
-  },
-  linkContainerCol: {
-    width: "25%",
-    //maxWidth: "600px",
-    float: "right",
-    marginLeft: "auto",
-    marginRight: "3px",
-    '@media(max-width: 991px)': {
-      marginLeft: '0',
-      padding: 0,
-      width: 'calc(60% - 3px)',
-    },
-    '@media(max-width: 400px)': {
-      width: 'calc(68% - 3px)',
-    }
-  },
-  row: {
-    display: "block",
-    height: "100%",
-    "&:before": {
-      content: '""',
-      display: "table",
-    },
-    "&:after": {
-      content: '""',
-      display: "table",
-      clear: "both",
-    },
-  },
-  ageNameContainer: {
-    float: "left",
-    color: "#fff",
-    marginRight: "0",
-    fontSize: "12px",
-    fontWeight: "500",
-    display: 'flex',
-    gap: '2px',
-  },
-  nameLink: {
-    color: "inherit",
-    display: "inline",
-    textDecoration: "none",
-  },
-  nameSpan: {
-    marginRight: 0,
-    color: "inherit",
-    display: "inline",
-    fontWeight: 500,
-    textDecoration: 'none',
-    '&:hover': {
-      textDecoration: 'underline',
-    },
-    "&:after": {
-      content: '": "',
-    },
-  },
-  ageSpan: {
-    color: "inherit",
-    display: "inline",
-    fontWeight: 500,
-  },
-  messagesContainer: {
-    float: "left",
-    height: "40px",
-    marginLeft: "0",
-    width: "auto",
-    textAlign: "center",
-    listStyle: "none",
-    display: "flex",
-    position: "relative",
-  },
-  messagesLink: {
-    padding: "6px 9px",
-    display: "inline",
-    position: "relative",
-    marginRight: "0",
-  },
-  currencyContainer: {
-    padding: "0",
-    display: "block",
-    cursor: "pointer",
-    float: "left",
-    position: "relative",
-  },
-  robuxContainer: {
-    paddingLeft: '6px'
-  },
-  currencyIcon: {
-    verticalAlign: "middle",
-  },
-  currencyPrice: {
-    display: "inline-block",
-    minWidth: "42px",
-    fontWeight: "300",
-    textAlign: "center",
-    margin: 0,
-    marginLeft: "5px",
-    textDecoration: "none",
-    color: "#fff",
-    float: "right",
-    marginBottom: "auto",
-    position: "relative",
-    userSelect: 'none',
-    '&:link': { textDecoration: 'none!important', color: '#fff' },
-    '&:visited': { textDecoration: 'none!important', color: '#fff' },
-    '&:hover': { textDecoration: 'none!important', color: '#fff' },
-    '&:active': { textDecoration: 'none!important', color: '#fff' },
-  },
-  currencyLink: {
-    display: "flex",
-    width: "100%",
-    height: "100%",
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  settingsIcon: {
-    float: "right",
-  },
-  text: {
-    color: "white",
-    fontWeight: 500,
-    fontSize: "16px",
-    borderBottom: 0,
-    textAlign: "right",
-    whiteSpace: "nowrap",
-    display: "inline",
-    marginRight: '0'
-  },
+export default function LoggedInArea() {
+  const {userId, username, robux, notificationCount} = AuthenticationStore.useContainer();
+  const [open, setOpen] = useState(null);
+  const bar = useRef(null);
+  const trigger = useRef(null);
+  const amount = robux == null ? "…" : compact.format(robux);
+  const exact = robux == null ? "Loading balance" : robux.toLocaleString("en-US") + " Robux";
+  const notices = [
+    ["Messages", "/My/Messages", notificationCount.messages],
+    ["Friend requests", "/users/" + userId + "/friends", notificationCount.friendRequests],
+    ["Trades", "/trades", notificationCount.trades],
+  ];
+  const total = notices.filter(([label]) => localStorage.getItem("rikorl.mute." + userId + label) !== "yes").reduce((sum, row) => sum + (Number(row[2]) || 0), 0);
 
-  currencySpan: {
-    color: '#fff',
-    display: 'inline',
-    marginLeft: '5px',
-    marginRight: '14px',
-    fontSize: '16px',
-    height: '100%',
-    marginBottom: '2px',
-    '@media(max-width: 400px)': {
-      marginRight: '4px'
-    }
-  },
-  hideOnMobile: {
-    '@media(max-width: 991px)': {
-      display: 'none!important'
-    }
-  },
-  dropdownClass: {
-    marginTop: '18px',
-  },
-});
+  useEffect(() => {
+    if (!open) return;
+    const leave = e => { if (!bar.current?.contains(e.target)) setOpen(null); };
+    const escape = e => {
+      if (e.key === "Escape") {
+        setOpen(null);
+        trigger.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", leave);
+    document.addEventListener("focusin", leave);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", leave);
+      document.removeEventListener("focusin", leave);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
 
-const LoggedInArea = (props) => {
-  const s = useLoginAreaStyles();
-  const authStore = AuthenticationStore.useContainer();
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  function toggle(label, icon, content, title = label) {
+    const active = open === label;
+    return <div className={s.item}>
+      <button type="button" title={title} aria-label={title} aria-expanded={active}
+        className={s.trigger} onClick={e => {
+          trigger.current = e.currentTarget;
+          setOpen(active ? null : label);
+        }}>{icon}</button>
+      {active && <div className={s.panel} role="group" aria-label={label}>{content}</div>}
+    </div>;
+  }
 
-  return (
-    <div className={`${s.linkContainerCol} `}>
-      <div className={`${s.row} row`}>
-        <ul className={`${s.linkContainer}`}>
-          <div className={`${s.ageNameContainer} ${s.hideOnMobile}`}>
-            <a
-              href={`/users/${authStore.userId}/profile`}
-              className={`${s.nameLink}`}
-            >
-              <span className={`${s.nameSpan}`}>{authStore.username}</span>
-            </a>
-            <span className={`${s.ageSpan}`}>13+</span>
-          </div>
-          <li className={`${s.messagesContainer} ${s.hideOnMobile}`}>
-            <a href="/My/Messages" className={`${s.messagesLink}`}>
-              <span className="icon-nav-message2" />
-            </a>
-          </li>
-          <li className={`${s.currencyContainer} ${s.robuxContainer}`}>
-            <a className={`${s.currencyLink}`} href='/My/Money.aspx'>
-              <span className={`${s.currencyIcon} icon-nav-robux`} />
-              <span className={s.currencySpan} title={authStore.robux == null ? undefined : authStore.robux.toLocaleString("en-US") + " Robux"}>
-                {authStore.robux == null ? "?" : authStore.robux.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 })}
-              </span>
-            </a>
-          </li>
-          <li className={`${s.text}`}>
-            <a
-              onClick={(e) => {
-                e.preventDefault();
-                setSettingsOpen(!settingsOpen);
-              }}
-            >
-              <span
-                className={`icon-nav-settings ${s.settingsIcon}`}
-                id="nav-settings"
-              ></span>
-            </a>
-          </li>
-          {//settingsOpen && <SettingsDropdown />}
-          }
-          {settingsOpen && <Dropdown2016 dropdownClass={s.dropdownClass} onlyDropdown={true} options={[
-            {
-              name: 'Settings',
-              url: '/My/Account',
-            },
-            {
-              name: 'Help',
-              url: '/help',
-            },
-            {
-              name: 'Logout',
-              onClick: (e) => {
-                if (e)
-                  e?.preventDefault();
-                logout().then(() => {
-                  window.location.reload();
-                })
-              },
-            },
-          ]} />}
-        </ul>
-      </div>
-    </div>
-  );
-};
-
-export default LoggedInArea;
+  return <div ref={bar} className={s.bar}>
+    <a href={'/users/' + userId + '/profile'} className={s.name} title={username}><span className={s.avatar}><PlayerHeadshot id={userId} name={username}/></span><span>{username}</span></a>
+    {toggle("Notifications", <><Bell/>{total > 0 && <span className={s.badge}>{total > 99 ? "99+" : total}</span>}</>, <>
+      <div className={s.heading}>Notifications</div>
+      {notices.map(([label, href, count]) => <a key={label} href={href}>{label}<span>{count ?? "–"}</span></a>)}
+    </>, total ? "Notifications (" + total + ")" : "Notifications")}
+    {toggle("Robux", <><span className="icon-nav-robux"/><span>{amount}</span></>, <>
+      <div className={s.heading} title={exact}><span className="icon-nav-robux"/>{amount}</div>
+      <div className={s.soon}>Buy Robux <small>Coming soon</small></div>
+      <a href="/My/Money.aspx">My Transactions</a>
+      <a href="/internal/promocodes">Redeem Rikorl Codes</a>
+    </>, "Robux · " + exact)}
+    {toggle("Settings", <span className="icon-nav-settings"/>, <>
+      <a href="/My/Account">Settings</a>
+      <a href="/help">Help</a>
+      <button type="button" onClick={() => logout().then(() => window.location.assign("/welcome"))}>Log out</button>
+    </>)}
+  </div>;
+}

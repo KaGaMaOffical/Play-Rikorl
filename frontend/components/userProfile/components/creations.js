@@ -31,14 +31,14 @@ const Creations = props => {
       });
       setIcons(obj);
     })
-  }, []);
+  }, [store.createdGames]);
   if (!store.createdGames || store.createdGames.length === 0) {
     return null;
   }
 
   return <div className='flex'>
     <div className='col-12'>
-      <Subtitle>Games</Subtitle>
+      {props.modern ? <h2>Experiences</h2> : <Subtitle>Games</Subtitle>}
     </div>
     <div className='col-12'>
       <div className='flex' style={{ gap: 10 }}>
