@@ -6,14 +6,14 @@
 }*/
 
 :root{
-    --primary-color: #8A5149;
-    --primary-color-2: #915A4D;
-    --primary-color-hover: #9C6A5E;
+    --primary-color: #000000;
+    --primary-color-2: #000000;
+    --primary-color-hover: #272727;
     --blue-color: #00a2ff;
     --blue-color-2: rgb(0, 162, 255);
     --blue-color-hover: #3ab8ff;
     --blue--secondary-color: #0074bd;
-    --secondary-color: #653E35;
+    --secondary-color: #111111;
     --success-color: #02b757;
     --success-color-hover: #3fc679;
     --robux-color: #02b757;

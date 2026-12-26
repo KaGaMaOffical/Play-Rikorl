@@ -116,7 +116,7 @@ const downloadProjexModal = props => {
     const onClick = e => {
         e.preventDefault();
         setOpen(false);
-        window.location.href = "https://github.com/KoroneX/Korone-Bootstrapper/releases";
+        window.location.href = "https://github.com/RikorlX/Rikorl-Bootstrapper/releases";
     }
 
     useEffect(() => {
@@ -156,7 +156,7 @@ const downloadProjexModal = props => {
                 <p className={s.loadingText}>You're moments away from getting into the game!</p>
             </div>
             <div className={s.buttons}>
-                <ActionButton onClick={onClick} buttonStyle={buttonStyles.newBuyButton} label="Download and Install Korone" className={s.button2} />
+                <ActionButton onClick={onClick} buttonStyle={buttonStyles.newBuyButton} label="Download and Install Rikorl" className={s.button2} />
             </div>
         </NewModal>}
     </>

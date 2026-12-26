@@ -19,12 +19,12 @@ const GamePage = ({}: {}) => {
     return (
         <>
             <Head>
-                <title>Korone Groups</title>
-                <meta property="og:title" content='Korone Groups' />
+                <title>Rikorl Groups</title>
+                <meta property="og:title" content='Rikorl Groups' />
                 <meta property="og:url" content={`https://pekora.zip/groups`} />
                 <meta property="og:type" content="profile" />
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="og:site_name" content="Korone" />
+                <meta name="og:site_name" content="Rikorl" />
                 <meta name="theme-color" content="#E2231A" />
             </Head>
             <Theme2016>

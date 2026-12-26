@@ -900,13 +900,13 @@ const Donate = () => {
 
     return <div className={`container ${s.wrapper}`}>
         <div className={s.hero}>
-            <h1 className={s.title}>Support Korone</h1>
+            <h1 className={s.title}>Support Rikorl</h1>
             <p className={s.subTitle}>
-                Korone is a privately owned, community-based project, not a registered non-profit or charity.
-                Contributions help support the servers, development work, future expenses, and reserves that keep Korone running.
+                Rikorl is a privately owned, community-based project, not a registered non-profit or charity.
+                Contributions help support the servers, development work, future expenses, and reserves that keep Rikorl running.
             </p>
             <p className={s.subTitle} style={{ marginTop: '10px' }}>
-                While profit is not Korone's main purpose, it may receive more revenue than its operating costs.
+                While profit is not Rikorl's main purpose, it may receive more revenue than its operating costs.
                 Pick a tier below to contribute and receive a limited in-game item as our thank-you.
             </p>
             <div className={s.heroHighlights}>
@@ -1003,7 +1003,7 @@ const Donate = () => {
                 <div className={s.stepCard}>
                     <span className={s.stepNumber}>3</span>
                     <p className={s.stepTitle}>Claim your rewards</p>
-                    <p className={s.stepText}>Log in, paste your voucher code below, and rewards are granted to your Korone account automatically.</p>
+                    <p className={s.stepText}>Log in, paste your voucher code below, and rewards are granted to your Rikorl account automatically.</p>
                 </div>
             </div>
         </div>
@@ -1032,7 +1032,7 @@ const Donate = () => {
                 <div className={s.perkItem}>
                     <span className={s.perkBadge}>Discord</span>
                     <p className={s.perkText}>
-                        Get the <strong>Donator</strong> role in the Korone Discord server permanently.
+                        Get the <strong>Donator</strong> role in the Rikorl Discord server permanently.
                     </p>
                 </div>
             </div>
@@ -1048,15 +1048,15 @@ const Donate = () => {
                 </p>
                 <p className={s.displayNameNotice}>
                     Buy a <strong>${selectedTier.amount} USD</strong> Rewarble voucher, then redeem it here while logged in.
-                    Rewards are granted to the Korone account currently signed in on this page.
+                    Rewards are granted to the Rikorl account currently signed in on this page.
                 </p>
             </div>
             <div className={s.rewarbleGrid}>
                 <div className={s.tutorialCard}>
                     <ol className={s.tutorialList}>
-                        <li>Choose the Korone reward tier you want.</li>
+                        <li>Choose the Rikorl reward tier you want.</li>
                         <li>Use one of the links below to buy a Rewarble gift card for the matching USD amount.</li>
-                        <li>Return to this page while logged into the Korone account that should receive the rewards.</li>
+                        <li>Return to this page while logged into the Rikorl account that should receive the rewards.</li>
                         <li>Paste the voucher code into the redeem box and submit it once.</li>
                         <li>If anything goes wrong, contact support at https://support.korone.one/submit-request</li>
                     </ol>
@@ -1126,7 +1126,7 @@ const Donate = () => {
         <div className={s.claimBox}>
             <p className={s.claimTitle}>Need help?</p>
             <p className={s.claimText}>If anything goes wrong, go to https://support.korone.one/submit-request for customer support.</p>
-            <p className={s.claimText}>Rewarble vouchers grant on-site items and Robux automatically when redeemed by a logged-in Korone account.</p>
+            <p className={s.claimText}>Rewarble vouchers grant on-site items and Robux automatically when redeemed by a logged-in Rikorl account.</p>
             <p className={s.claimText}>Claims are usually processed sooner, but please allow up to 24 hours.</p>
         </div>
     </div>;

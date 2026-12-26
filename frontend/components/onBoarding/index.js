@@ -38,7 +38,7 @@ function OnBoarding() {
                 </div>
             </div>
             <div className={`col-12 padding-15 pb-0 mt-1`}>
-                <h1 className={`text-center`} style={{fontSize: 64}}>Welcome to Korone!</h1>
+                <h1 className={`text-center`} style={{fontSize: 64}}>Welcome to Rikorl!</h1>
                 <h5 className={`text-center`}>
                     We're happy to have you here. Click Begin to configure your settings.
                 </h5>

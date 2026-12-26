@@ -150,7 +150,7 @@ const instructionsModal = props => {
     const instructions = [
         {
             textElement: () => {
-                return <p>Click the <b>KoronePlayerLauncher.exe</b> to run the Korone installer, which just downloaded via your web browser.</p>
+                return <p>Click the <b>RikorlPlayerLauncher.exe</b> to run the Rikorl installer, which just downloaded via your web browser.</p>
             },
             element: () => {
                 return <img src='/img/instructions/one.png' style={{ verticalAlign: 'middle', border: 0, marginTop: '60px' }}></img>
@@ -166,7 +166,7 @@ const instructionsModal = props => {
         },
         {
             textElement: () => {
-                return <p>Click <b>Ok</b> once you've successfully installed Korone.</p>
+                return <p>Click <b>Ok</b> once you've successfully installed Rikorl.</p>
             },
             element: () => {
                 return <img src='/img/instructions/three.png' style={{ verticalAlign: 'middle', border: 0 }}></img>
@@ -174,7 +174,7 @@ const instructionsModal = props => {
         },
         /*{
             textElement: () => {
-                return <p>Your antivirus may detect Korone as a false-positive virus, because it is unsigned. To fix this, you must <b>add the Korone installer and "%localappdata%/ProjectX"</b> to your <b>antivirus' exclusion list</b> and relaunch the installer.</p>
+                return <p>Your antivirus may detect Rikorl as a false-positive virus, because it is unsigned. To fix this, you must <b>add the Rikorl installer and "%localappdata%/ProjectX"</b> to your <b>antivirus' exclusion list</b> and relaunch the installer.</p>
             },
             element: () => {
                 return <img src='/img/instructions/three.png' style={{ verticalAlign: 'middle', border: 0 }}></img>
@@ -193,11 +193,11 @@ const instructionsModal = props => {
     ]
 
     return <>
-        {!props.closeModals && <NewModal containerWidth={1000} footerClass={s.footer} exitFunction={props.exitFunction} title="Thanks for playing Korone" footerElements={<>
-            <span style={{ color: 'var(--text-color-secondary)', fontSize: '10px', fontWeight: 600 }}>The Korone installer should download shortly. If it doesn't, start the <Link href="https://github.com/KoroneX/Korone-Bootstrapper/releases">
-                <a className="link2018" href="https://github.com/KoroneX/Korone-Bootstrapper/releases">download now.</a>
+        {!props.closeModals && <NewModal containerWidth={1000} footerClass={s.footer} exitFunction={props.exitFunction} title="Thanks for playing Rikorl" footerElements={<>
+            <span style={{ color: 'var(--text-color-secondary)', fontSize: '10px', fontWeight: 600 }}>The Rikorl installer should download shortly. If it doesn't, start the <Link href="https://github.com/RikorlX/Rikorl-Bootstrapper/releases">
+                <a className="link2018" href="https://github.com/RikorlX/Rikorl-Bootstrapper/releases">download now.</a>
             </Link></span>
-            <span style={{ float: "right", color: 'var(--text-color-secondary)', fontSize: '10px', fontWeight: 600 }}>Having trouble installing? Click <Link href="https://github.com/KoroneX/Korone-Bootstrapper/releases">
+            <span style={{ float: "right", color: 'var(--text-color-secondary)', fontSize: '10px', fontWeight: 600 }}>Having trouble installing? Click <Link href="https://github.com/RikorlX/Rikorl-Bootstrapper/releases">
                 <a className="link2018" href="/help/install">here for help.</a>
             </Link></span>
         </>}>

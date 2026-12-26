@@ -76,8 +76,8 @@ function RobloxApp({Component, pageProps}) {
         <Head>
             <link rel="preconnect" href="https://fonts.googleapis.com"/>
             <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin={''}/>
-            <title>{pageProps.title || 'Korone'}</title>
-            <link rel='icon' type="image/vnd.microsoft.icon" href='/favicon.ico'/>
+            <title>{pageProps.title || 'Rikorl'}</title>
+            <link rel='icon' type='image/png' href='/img/rikorl-icon.png'/>
             <meta name='viewport' content='width=device-width, initial-scale=1'/>
         </Head>
         <AuthenticationStore.Provider>

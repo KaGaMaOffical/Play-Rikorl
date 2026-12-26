@@ -89,10 +89,10 @@ function ChangeVarsForThemeColor(theme, customHex) {
     }
     switch (theme) {
         case themeColor.coffee:
-            document.documentElement.style.setProperty('--primary-color', '#8A5149');
-            document.documentElement.style.setProperty('--primary-color-2', '#915A4D');
-            document.documentElement.style.setProperty('--primary-color-hover', '#9C6A5E');
-            document.documentElement.style.setProperty('--secondary-color', '#653E35');
+            document.documentElement.style.setProperty('--primary-color', '#000000');
+            document.documentElement.style.setProperty('--primary-color-2', '#000000');
+            document.documentElement.style.setProperty('--primary-color-hover', '#272727');
+            document.documentElement.style.setProperty('--secondary-color', '#111111');
             break;
         case themeColor.bliss:
             document.documentElement.style.setProperty('--primary-color', 'var(--blue-color)');

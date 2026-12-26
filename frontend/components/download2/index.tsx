@@ -38,11 +38,11 @@ const useStyles = createUseStyles({
         height: '500px',
         position: 'relative',
     },
-    playKoroneText: {
+    playRikorlText: {
         aspectRatio: '981 / 198',
         width: '50%',
     },
-    playKoroneImg: {
+    playRikorlImg: {
         background: 'url(/img/play-korone.png) no-repeat center center',
         backgroundSize: 'contain',
         width: '100%',
@@ -91,8 +91,8 @@ function DownloadPage() {
             <div className={`${s.wrapper} section-content padding-none`}>
                 <div className={`flex ${s.headerBg} w-100`}>
                     <div className={`flex flex-column justify-center ${s.downloadContainer}`}>
-                        <div className={s.playKoroneText}>
-                            <span className={s.playKoroneImg} />
+                        <div className={s.playRikorlText}>
+                            <span className={s.playRikorlImg} />
                         </div>
                         <DownloadDropdown />
                     </div>
@@ -102,8 +102,8 @@ function DownloadPage() {
                     </div>
                 </div>
                 <div className={`flex flex-column padding-15`}>
-                    <h1 className={s.header}>Get Korone</h1>
-                    <h3 className={s.subHeader}>Join the fun and play Korone today! Download and install the Korone app for your device.</h3>
+                    <h1 className={s.header}>Get Rikorl</h1>
+                    <h3 className={s.subHeader}>Join the fun and play Rikorl today! Download and install the Rikorl app for your device.</h3>
                 </div>
             </div>
             <div className={`${s.wrapper} section-content`}>

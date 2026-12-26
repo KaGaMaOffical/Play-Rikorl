@@ -3,15 +3,15 @@ import NavigationStore from "../../../stores/navigation";
 
 const useLogoStyles = createUseStyles({
   imgDesktop: {
-    width: '122px',
-    minWidth: '122px',
-    maxWidth: '122px',
+    width: '40px',
+    minWidth: '40px',
+    maxWidth: '40px',
     height: '40px',
     // backgroundImage: `url(/img/roblox_logo.svg)`,
     //backgroundImage: 'url(/img/holiday/projex_logo_studio.png)',
-    backgroundImage: `url(/img/korone1.png)`,
+    backgroundImage: `url(/img/rikorl-icon.png)`,
     // backgroundSize: '122px 30px',
-    backgroundSize: "100% auto",
+    backgroundSize: "40px",
     display: 'none',
     '@media(min-width: 1325px)': {
       display: 'block',
@@ -21,7 +21,7 @@ const useLogoStyles = createUseStyles({
   },
   imgMobile: {
     //backgroundImage: `url(/img/logo_R.svg)`,
-    backgroundImage: 'url(/img/korone-icon-square1.png)',
+    backgroundImage: 'url(/img/rikorl-icon.png)',
     width: '30px',
     height: '30px',
     display: 'block',
