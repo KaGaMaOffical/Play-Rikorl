@@ -16,6 +16,8 @@ namespace Roblox.Website.Startup;
 
 public static class RobloxWebsiteBuilderExtensions
 {
+    private const string DefaultDiscordClientId = "1585895246686855359";
+
     public static void InitializeLegacyConfiguration(this WebApplicationBuilder builder)
     {
         var configuration = builder.Configuration;
@@ -49,7 +51,9 @@ public static class RobloxWebsiteBuilderExtensions
         Roblox.Configuration.R2BucketName = options.CloudflareR2.BucketName;
         Roblox.Configuration.RobloxClientId = options.Roblox.ClientId;
         Roblox.Configuration.RobloxClientSecret = options.Roblox.ClientSecret;
-        Roblox.Configuration.DiscordClientId = options.Discord.ClientId;
+        Roblox.Configuration.DiscordClientId = string.IsNullOrWhiteSpace(options.Discord.ClientId)
+            ? DefaultDiscordClientId
+            : options.Discord.ClientId;
         Roblox.Configuration.DiscordClientSecret = options.Discord.ClientSecret;
         Roblox.Configuration.DiscordGuildId = options.Discord.GuildId;
         Roblox.Configuration.DiscordBotToken = options.Discord.BotToken;
