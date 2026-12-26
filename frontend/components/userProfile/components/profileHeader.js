@@ -1,3 +1,4 @@
+import AdminBadge from "../../AdminBadge"
 import m from "../modern.module.css";
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
@@ -356,7 +357,7 @@ const ProfileHeader = props => {
         <div className={m.portrait}><PlayerHeadshot id={store.userId} name={store.username}/>
           {status && <div className={m.presence}><Activity relative={false} {...status}/></div>}
         </div>
-        <div className={m.name}><h1>{store.username} {verified && <span className="icon-verified"/>}</h1>@{store.username}</div>
+        <div className={m.name}><h1>{store.username} <AdminBadge userId={store.userId} size={21}/>{verified && <span className="icon-verified"/>}</h1>@{store.username}</div>
         <div className={m.actions}>
           {!showButtons ? <><a href="/My/Avatar">Edit avatar</a><a href="/My/Account">Edit profile</a></> :
             <><FriendButton/><MessageButton/>{status?.userPresenceType==="InGame" && <JoinButton placeId={status.rootPlaceId}/>}</>}
@@ -387,7 +388,7 @@ const ProfileHeader = props => {
               </div>
             </div>
             <div className={`col-12 col-lg-10 ps-0 ${s.userInfoContainer}`}>
-              <h2 className={s.username}>{store.username} {<BcIcon />} <div className={s.dropdown}>
+              <h2 className={s.username}>{store.username} <AdminBadge userId={store.userId} size={21}/>{<BcIcon />} <div className={s.dropdown}>
                 {dropdownOptions && <Dropdown2016 options={dropdownOptions} dropdownClass={s.dropdownClass} wrapperClass={s.dropdownWrapper} />}
               </div></h2>
               {editStatus ? <div>

@@ -256,7 +256,7 @@ const LoggedInArea = (props) => {
           <li className={`${s.currencyContainer} ${s.robuxContainer}`}>
             <a className={`${s.currencyLink}`} href='/My/Money.aspx'>
               <span className={`${s.currencyIcon} icon-nav-robux`} />
-              <span className={s.currencySpan} title={authStore.robux == null ? undefined : authStore.robux.toLocaleString("en-US") + " Robux"}>
+              <span className={s.currencySpan} title={authStore.robux == null ? undefined : authStore.robux.toLocaleString("en-US") + " Rikbux"}>
                 {authStore.robux == null ? "?" : authStore.robux.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 })}
               </span>
             </a>

@@ -128,8 +128,8 @@ const HelpPage = props => {
             url: "/help/account",
         },
         {
-            name: "Earning Robux or Tickets",
-            description: "I need help figuring out how to make Robux and Tickets",
+            name: "Earning Rikbux or Tickets",
+            description: "I need help figuring out how to make Rikbux and Tickets",
             url: "/help/earn",
         },
     ]

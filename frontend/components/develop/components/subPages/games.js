@@ -34,13 +34,13 @@ const GamesSubPage = props => {
 
   return <div className='row'>
     <div className='col-12'>
-      <ActionButton className={buttonStyles.buyButton + ' w-auto ms-0'} label='Create New Game' onClick={() => {
+      <ActionButton className={buttonStyles.buyButton + ' w-auto ms-0'} label={props.modern?'Create Experience':'Create New Game'} onClick={() => {
         //window.location.href = "/internal/create-place"
         window.location.href = '/places/create';
       }}/>
-      <h2 className='mt-2'>Games</h2>
+      <h2 className='mt-2'>{props.modern?'My Experiences':'Games'}</h2>
       {
-        games ? (games.data.length === 0 ? <p className='mt-4'>You haven't created any games.</p> : <AssetList assets={games.data.map(v => {
+        games ? (games.data.length === 0 ? <p className='mt-4'>You haven't created any games.</p> : <AssetList assets={games.data.filter(g=>!props.query||g.name.toLowerCase().includes(props.query.toLowerCase())).map(v => {
           return {
             assetId: v.rootPlace.id,
             assetType: 9,

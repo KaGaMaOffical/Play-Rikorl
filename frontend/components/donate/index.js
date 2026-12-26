@@ -846,7 +846,7 @@ const getRedeemResultBody = result => {
     if (!result) return '';
     if (result.status === 'granted' && result.reward) {
         const assets = result.reward.assetIds?.length || 0;
-        return `${result.message} You received ${result.reward.robux.toLocaleString()} Robux${assets ? ` and ${assets} item${assets === 1 ? '' : 's'}` : ''}.`;
+        return `${result.message} You received ${result.reward.robux.toLocaleString()} Rikbux${assets ? ` and ${assets} item${assets === 1 ? '' : 's'}` : ''}.`;
     }
     return result.message || 'Voucher redeemed, but rewards need manual review. Please contact support at https://support.korone.one/submit-request';
 };
@@ -974,7 +974,7 @@ const Donate = () => {
                     <p className={s.amount}>${tier.amount}</p>
                     <p className={s.robuxRow}>
                         +{tier.robux.toLocaleString()}
-                        <img src='/img/rikorl-robux.png' alt='Robux' className={s.robuxIcon} />
+                        <img src='/img/rikorl-robux.png' alt='Rikbux' className={s.robuxIcon} />
                         {tier.bundle && <span className={s.bundleTag}>+ all items</span>}
                     </p>
                     <button
@@ -1027,7 +1027,7 @@ const Donate = () => {
             <div className={s.perksBox}>
                 <div className={s.perkItem}>
                     <span className={s.perkBadge}>Item</span>
-                    <p className={s.perkText}>Rewarble voucher redemption grants the matching on-site item and Robux reward for your tier.</p>
+                    <p className={s.perkText}>Rewarble voucher redemption grants the matching on-site item and Rikbux reward for your tier.</p>
                 </div>
                 <div className={s.perkItem}>
                     <span className={s.perkBadge}>Discord</span>
@@ -1044,7 +1044,7 @@ const Donate = () => {
                 <p className={s.selectionTitle}>Your selected tier: ${selectedTier.amount} - {selectedTier.name}</p>
                 <p className={s.selectionText}>
                     Your thank-you reward includes {selectedTier.bundle ? 'the complete item collection' : 'the matching limited item'},
-                    {' '}{selectedTier.robux.toLocaleString()} Robux, and the permanent Discord Donator role.
+                    {' '}{selectedTier.robux.toLocaleString()} Rikbux, and the permanent Discord Donator role.
                 </p>
                 <p className={s.displayNameNotice}>
                     Buy a <strong>${selectedTier.amount} USD</strong> Rewarble voucher, then redeem it here while logged in.
@@ -1126,7 +1126,7 @@ const Donate = () => {
         <div className={s.claimBox}>
             <p className={s.claimTitle}>Need help?</p>
             <p className={s.claimText}>If anything goes wrong, go to https://support.korone.one/submit-request for customer support.</p>
-            <p className={s.claimText}>Rewarble vouchers grant on-site items and Robux automatically when redeemed by a logged-in Rikorl account.</p>
+            <p className={s.claimText}>Rewarble vouchers grant on-site items and Rikbux automatically when redeemed by a logged-in Rikorl account.</p>
             <p className={s.claimText}>Claims are usually processed sooner, but please allow up to 24 hours.</p>
         </div>
     </div>;

@@ -30,7 +30,7 @@ const InventoryGrid = props => {
   return <div className='col-12 col-lg-10'>
     <div className='row'>
       <div className='col-12 pe-1 ps-1'>
-        <h2 className={s.categoryValue}>{store.category.name.toUpperCase()}</h2>
+        {props.modern?<header><h2>{[8,41,42,43,44,45,46,47].includes(store.category.value)?'Accessories › ':''}{store.category.name}</h2><a href="/catalog">Get More</a></header>:<h2 className={s.categoryValue}>{store.category.name.toUpperCase()}</h2>}
         <p className={s.showingLabel}>{myPage ? `Showing ${myPage} to ${store.data.Items.length} of ${total}` : null}</p>
       </div>
       <div className='col-12'>

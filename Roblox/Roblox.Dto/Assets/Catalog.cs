@@ -109,6 +109,7 @@ public class AssetResaleData
 
 public class CatalogSearchRequest2
 {
+    public string? marketplaceSale { get; set; }
     public int? category { get; set; }
     public int? subcategory { get; set; }
     public int? sortType { get; set; }

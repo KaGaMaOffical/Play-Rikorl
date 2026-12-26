@@ -4123,12 +4123,22 @@ WHERE asset_type = :asset_type AND asset.id < :id AND NOT asset.is_18_plus ORDER
                     column = "CASE WHEN recent_average_price IS NULL THEN 1 ELSE 0 END, recent_average_price";
                     mode = "desc";
                     break;
+                case 101:
+                    column = "(SELECT COUNT(*) FROM asset_favorite WHERE asset_id = asset.id)";
+                    break;
+                case 102:
+                    column = "COALESCE(sale_count, 0)";
+                    break;
+                case 103:
+                    column = "CASE WHEN LOWER(asset.name) = LOWER(:exactName) THEN 1 ELSE 0 END";
+                    builder.Where("1=1", new { exactName = request.keyword ?? "" });
+                    break;
                 case 100:
                     // favorite count: high to low
                     break;
             }
 
-            builder.OrderBy("is_on_sale DESC, " + column + " " + mode);
+            builder.OrderBy((request.marketplaceSale == null ? "is_on_sale DESC, " : "") + column + " " + mode + ", id DESC");
         }
         else
         {
@@ -4142,7 +4152,18 @@ WHERE asset_type = :asset_type AND asset.id < :id AND NOT asset.is_18_plus ORDER
 
         bool libraryItem = false;
 
-        if (request.priceOption == PriceOption.Free)
+        if (request.marketplaceSale != null)
+        {
+            if (!request.includeNotForSale)
+                builder.Where("asset.is_for_sale = TRUE AND (asset.offsale_at IS NULL OR asset.offsale_at > NOW())");
+            if (request.marketplaceSale == "Limited")
+                builder.Where("(asset.is_limited OR asset.is_limited_unique)");
+            if (request.marketplaceSale == "Timed Options")
+                builder.Where("asset.offsale_at > NOW()");
+            if (request.priceOption == PriceOption.Range)
+                builder.Where("price_robux BETWEEN :minPrice AND :maxPrice", new { request.minPrice, request.maxPrice });
+        }
+        else if (request.priceOption == PriceOption.Free)
         {
             builder
             //.Where("is_for_sale = TRUE")
@@ -4252,7 +4273,7 @@ WHERE asset_type = :asset_type AND asset.id < :id AND NOT asset.is_18_plus ORDER
             sortedList = sortedList.OrderByDescending(c => c.isOnSale).ToList();
         }
 
-        if (sortedList.Count >= request.limit)
+        if (offset + sortedList.Count < totalResults.total)
         {
             resp.nextPageCursor = (sortedList.Count + offset).ToString();
         }

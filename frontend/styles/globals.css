@@ -649,3 +649,39 @@ body[data-rikorl-year="2025"] {--rk-bg:#18191d;--rk-card:#303138;--rk-nav:#23252
 body[data-rikorl-year="2021"] {--rk-bg:#232527;--rk-card:#393b3d;--rk-nav:#191b1d}
 body[data-rikorl-year="2016"] #stylable-nav-bar{background:#0074bd!important}
 body[data-rikorl-year="2018"] #stylable-nav-bar{background:#e2231a!important}
+
+.rk-editor,.rk-inventory,.rk-trades{color:var(--rk-text);font-family:Arial,sans-serif}
+.rk-editor [data-preview]{border-radius:9px;background:radial-gradient(ellipse at 45% 0,#fff0ba,#c29c76 45%,#835d40 90%)!important}
+.rk-editor .section-content,.rk-inventory{background:transparent!important;box-shadow:none!important}
+.rk-editor h1,.rk-inventory h1,.rk-inventory h2,.rk-trades h1,.rk-trades h2{color:inherit!important;font-weight:800!important}
+.rk-editor [data-editor-tabs]{background:var(--rk-card)!important;border-radius:7px}
+.rk-editor [data-editor-tabs] p,.rk-editor [data-editor-tabs] span,.rk-editor [data-item] a{font-size:14px!important;color:var(--rk-text)!important;font-weight:bold}
+.rk-editor [data-editor-tabs] .section-content{background:var(--rk-card)!important}
+.rk-editor [data-picture]{border:0!important;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--rk-card) 88%,var(--rk-text))!important}
+.rk-editor [data-item]>div{background:none!important;box-shadow:none!important;border:none!important}
+.rk-editor div:has(>[data-item]){flex-wrap:wrap}
+@media(min-width:1120px){.rk-editor [data-item]{width:calc(16.666% - 9px)!important}}
+.rk-worn{max-width:277px;margin:18px auto}
+.rk-worn>div{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
+.rk-worn img{background:var(--rk-card);width:100%;aspect-ratio:1;border-radius:7px;font-size:10px}
+.rk-inventory h1{font-size:32px!important;margin:18px 0}
+.rk-inventory h2{font-size:18px!important}
+.rk-inventory header,.rk-trades header{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.rk-inventory header a,.rk-no-trades a{padding:10px 14px;border-radius:8px;background:#345cff;color:white!important;font-weight:bold}
+.rk-inventory aside>div{position:relative}
+.rk-inventory aside button{display:block;text-align:left;width:100%;background:var(--rk-card);color:inherit;font-weight:600;border:0;padding:9px;font-size:13px}
+.rk-inventory aside button span{float:right}
+.rk-inventory aside button:hover,.rk-inventory aside button[aria-pressed=true]{box-shadow:inset 3px 0 currentColor;filter:brightness(1.25)}
+.rk-inventory aside section{display:none;position:absolute;left:100%;top:0;width:160px;z-index:6}
+.rk-inventory aside>div:is(:hover,:focus-within) section{display:block}
+@media(max-width:991px){.rk-inventory aside{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:16px}.rk-inventory aside h2{width:100%}.rk-inventory aside section{left:0;top:100%}}
+.rk-notice{background:var(--rk-card);max-width:1188px;margin:0 auto 12px;padding:14px;text-align:center;color:var(--rk-text)}
+.rk-notice button{float:right;border:0;background:none;color:inherit;font-size:20px}
+.rk-trades aside{padding:22px;border-right:1px solid var(--rk-card);min-height:76vh}
+.rk-trades header h1{margin-right:auto;font-size:29px!important}
+.rk-trades nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+.rk-trades nav button,.rk-no-trades a{border:0;background:var(--rk-card);color:inherit!important;border-radius:24px;padding:7px 11px;font-weight:bold;font-size:13px}
+.rk-trades nav button[aria-pressed=true]{background:var(--rk-text);color:var(--rk-bg)!important}
+.rk-no-trades{color:var(--rk-text);text-align:center;padding:35px 0}
+.rk-no-trades h2{font-size:19px!important;margin:26px 0 4px}
+.rk-no-trades p{font-size:14px;margin-bottom:28px}

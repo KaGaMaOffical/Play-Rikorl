@@ -311,7 +311,7 @@ function CatalogFilters() {
                         }}
                         checked={options.selectedCurrency === 1}
                     />
-                    <label htmlFor="currency-1">Robux</label>
+                    <label htmlFor="currency-1">Rikbux</label>
                 </div>
                 <div className={`${s.priceContainer} radio2019`}>
                     <input

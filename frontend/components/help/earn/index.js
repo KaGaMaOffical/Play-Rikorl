@@ -67,7 +67,7 @@ const InstallHelpPage = props => {
     const subpages = [
         {
             id: "earn",
-            name: "How to Earn Robux/Tickets",
+            name: "How to Earn Rikbux/Tickets",
             el: () => <MarkdownContent mdUrl="earnRoTix.md" />,
         },
     ]
@@ -85,7 +85,7 @@ const InstallHelpPage = props => {
                     </li>
                     <li>
                         <Link href="/help/earn">
-                            <a className="link2018" style={{ fontWeight: 300, fontSize: '13px', lineHeight: 1.5 }} href="/help/earn">Earning Robux or Tickets</a>
+                            <a className="link2018" style={{ fontWeight: 300, fontSize: '13px', lineHeight: 1.5 }} href="/help/earn">Earning Rikbux or Tickets</a>
                         </Link>
                     </li>
                     <li>

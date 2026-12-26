@@ -96,7 +96,7 @@ const PriceTickets = props => {
 
 const BuyAction = props => {
   const s = useSaleCountStyles();
-  const currency = props.currency; // 1 = Robux, 2 = Tickets
+  const currency = props.currency; // 1 = Rikbux, 2 = Tickets
   const store = CatalogDetailsPage.useContainer();
   const authenticationStore = AuthenticationStore.useContainer();
   const modalStore = CatalogDetailsPageModal.useContainer();

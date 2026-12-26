@@ -1,3 +1,5 @@
+import {useLayoutYear} from '../../lib/layoutYear'
+import {multiGetAssetThumbnails} from '../../services/thumbnails'
 import { createUseStyles } from "react-jss";
 import AvatarInfoStore from "./stores/avatarInfoStore";
 import AuthenticationStore from "../../stores/authentication";
@@ -188,6 +190,14 @@ function AvatarEditor() {
     const router = useRouter();
     const auth = AuthenticationStore.useContainer();
     const store = AvatarInfoStore.useContainer();
+    const [year]=useLayoutYear()
+    const modern=+year>=2021
+    const [images,setImages]=useState([])
+    useEffect(()=>{
+        let active=true
+        if(modern&&store.wearingAssets?.length)multiGetAssetThumbnails({assetIds:store.wearingAssets.map(i=>i.assetId)}).then(data=>active&&setImages(data)).catch(()=>{})
+        return ()=>{active=false}
+    },[modern,store.wearingAssets])
     const page = AvatarPageStore.useContainer();
     const { activeTab, setActiveTab } = page;
     const listItemMetadata = useRef(page.listItemMetadata);
@@ -305,21 +315,21 @@ function AvatarEditor() {
         };
     }, []);
     
-    return <div>
+    return <div className={modern?'rk-editor':''}>
         <div className={`${s.avatarHeader} flex justify-content-between align-items-center`}>
             <h1 className={s.avatarHeaderText}>Avatar Editor</h1>
             <div className={`flex justify-content-center align-items-center ${s.imthatguytrynagetmybagupbabyyy}`} style={{ gap: 12 }}>
-                <span style={{color:"inherit"}}>Explore the catalog to find more clothes!</span>
+                <span style={{color:"inherit"}}>Explore the marketplace to find more clothes!</span>
                 <ActionButton label="Get More" className={s.moreBut} buttonStyle={buttonStyles.newBuyButton}
                               onClick={() => {
-                                  router.push(getCatalogStyle() === catalogPageStyle.Legacy ? '/Catalog.aspx' : '/catalog').then();
+                                  router.push(!modern && getCatalogStyle() === catalogPageStyle.Legacy ? '/Catalog.aspx' : '/catalog').then();
                               }}/>
             </div>
         </div>
         <div className={`flex ${s.content}`}>
             <div className={s.idekbuh}>
                 <div className={`section-content ${s.contentContainer}`}>
-                    <div className={s.avatarThumbContainer}>
+                    <div data-preview="" className={s.avatarThumbContainer}>
                         {
                             avThumb && page.thumbnailType !== 1 ?
                             <img src={avThumb} alt={`${auth.username}'s Avatar`}/>
@@ -385,6 +395,7 @@ function AvatarEditor() {
                         </div>
                     </div>
                 </div>
+                {modern&&<div className="rk-worn"><b>Currently Wearing</b><div>{store.wearingAssets?.map(i=><a key={i.assetId} title={i.name} href={'/catalog/'+i.assetId+'/'+encodeURIComponent(i.name)}><img alt={i.name} src={images.find(t=>t.targetId===i.assetId)?.imageUrl}/></a>)}</div></div>}
                 <div className={`flex justify-content-between ${s.redrawContainer} ${s.firstRedraw}`}>
                     <span style={{color:"inherit"}}>Avatar isn't updated?</span>
                     <ActionButton onClick={async () => {

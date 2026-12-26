@@ -190,7 +190,7 @@ const Avatar = props => {
             <a key={asset.id} href={getItemUrl({name:asset.name,assetId:asset.id})}>
               <div><ItemImage id={asset.id}/></div>
               <b>{asset.name}</b>
-              <span>{asset.isForSale===false?"Off Sale":asset.price===0?"Free":asset.price!=null?asset.price.toLocaleString()+" Robux":""}</span>
+              <span>{asset.isForSale===false?"Off Sale":asset.price===0?"Free":asset.price!=null?asset.price.toLocaleString()+" Rikbux":""}</span>
             </a>)}</div>
           {assets?.length===0 && <p>No items equipped.</p>}
           {assets?.length>0 && <button aria-label="More items" onClick={()=>{

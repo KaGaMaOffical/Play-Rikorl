@@ -1,3 +1,5 @@
+import Charts from "./Charts"
+import {useLayoutYear} from "../../lib/layoutYear"
 import React, {useEffect} from "react";
 import {createUseStyles} from "react-jss";
 import getFlag from "../../lib/getFlag";
@@ -50,6 +52,7 @@ const useStyles = createUseStyles({
 })
 
 const Games = props => {
+    const [year]=useLayoutYear();
     const query = getQueryParams();
     const store = GamesPageStore.useContainer();
     const auth = AuthenticationStore.useContainer();
@@ -81,7 +84,7 @@ const Games = props => {
         });
     }, [store.genreFilter, query.sortFilter, query.keyword]);
 
-    // if (!store.sorts || !store.games || !store.icons) return null;
+    if (+year>=2021) return <Charts store={store} query={query}/>;
     return <div className={'row ' + (auth.isAuthenticated ? s.authContainer : '')}>
         {/*<div className='col-12'>
       <AdBanner context='gamesPage' />

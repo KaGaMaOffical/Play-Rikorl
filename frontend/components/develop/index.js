@@ -1,3 +1,4 @@
+import Studio from "./Studio";
 import React, {useEffect, useReducer, useState} from "react";
 import { createUseStyles } from "react-jss";
 import AdBanner from "../ad/adBanner";
@@ -98,6 +99,7 @@ const Develop = props => {
       setTab(defaultOpts[0].name);
     setOptions(defaultOpts);
   }, [props.id, groupId, tab]);
+  if (props.modern) return <Studio id={props.id} groups={groups}/>;
   if (!options.length)
     return null;
 

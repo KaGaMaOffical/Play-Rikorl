@@ -1,3 +1,4 @@
+import AdminBadge from "../../AdminBadge"
 import { createUseStyles } from "react-jss";
 import MyMessages from "..";
 import MyMessagesStore from "../../../stores/myMessages";
@@ -78,7 +79,7 @@ const MessageEntry = props => {
     const s = useStyles();
     const store = MyMessagesStore.useContainer();
     const isChecked = store.checked.find(v => v.id === props.id) !== undefined;
-    return <div className={`pt-2 ${s.messageRow}`} onClick={(e) => {
+    return <div data-message="" className={`pt-2 ${s.messageRow}`} onClick={(e) => {
         e.preventDefault();
         store.setHighlightedMessage(props);
     }}>
@@ -102,7 +103,7 @@ const MessageEntry = props => {
             </div>
         </div>
         <div className={s.subjectAndContent}>
-            <p className={s.username}>{props.fromUserName}<VerifiedBadge userId={props.fromUserId}/></p>
+            <p className={s.username}>{props.created&&<time suppressHydrationWarning>{new Date(props.created).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</time>}{props.fromUserName}<AdminBadge userId={props.fromUserId}/><VerifiedBadge userId={props.fromUserId}/><small> @{props.fromUserName}</small></p>
             <p className={s.subjectBodyParagraph}><span
                 className={s.subject + ' ' + (props.read ? '' : s.subjectUnread)}>{props.subject}</span> - <span
                 className={s.body}>{props.body}</span></p>

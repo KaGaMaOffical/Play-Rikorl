@@ -1,0 +1,11 @@
+.friends{max-width:1000px;margin:30px auto;padding:0 18px;color:var(--rk-text);font:600 14px/1.45 Arial,sans-serif}
+.friends h1,.friends h2{font-size:30px!important;color:inherit!important;font-weight:800!important}
+.friends h2{font-size:18px!important;margin:0}
+.friends nav,.friends header{display:flex;align-items:center;justify-content:space-between;margin:18px 0;gap:6px}
+.friends nav{background:var(--rk-card);gap:0}
+.friends nav a{flex:1;text-align:center;color:inherit!important;padding:10px 0;border-bottom:2px solid transparent;font-size:clamp(11px,2vw,15px)}
+.friends nav a[aria-current]{border-color:currentColor}
+.friends input{border-radius:7px;background:var(--rk-nav);border:1px solid #777b87;padding:7px 12px;width:min(46%,280px);color:inherit}
+.friends button{background:var(--rk-card);color:inherit;border:none;font-size:13px;font-weight:bold;border-radius:24px;padding:6px 12px;margin-right:6px}
+.friends button[aria-pressed=true]{color:var(--rk-bg);background:var(--rk-text)}
+.friends>p{text-align:center;margin:30px auto}

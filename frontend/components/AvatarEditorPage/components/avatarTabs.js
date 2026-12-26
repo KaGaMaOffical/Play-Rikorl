@@ -174,7 +174,7 @@ const avatarTabs = props => {
     }
     
     return <div style={{position: 'relative', userSelect: 'none'}}>
-        <div className={`${s.buttonCol} col-12`} ref={tabElmRef}>
+        <div className={`${s.buttonCol} col-12`} data-editor-tabs="" ref={tabElmRef}>
             {
                 options.map(option => {
                     const isSelected =

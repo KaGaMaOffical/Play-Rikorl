@@ -1,3 +1,4 @@
+import AdminBadge from "../../AdminBadge"
 import React, { useEffect, useRef, useState } from "react";
 import { logout } from "../../../services/auth";
 import AuthenticationStore from "../../../stores/authentication";
@@ -18,7 +19,7 @@ export default function LoggedInArea() {
   const bar = useRef(null);
   const trigger = useRef(null);
   const amount = robux == null ? "…" : compact.format(robux);
-  const exact = robux == null ? "Loading balance" : robux.toLocaleString("en-US") + " Robux";
+  const exact = robux == null ? "Loading balance" : robux.toLocaleString("en-US") + " Rikbux";
   const notices = [
     ["Messages", "/My/Messages", notificationCount.messages],
     ["Friend requests", "/users/" + userId + "/friends", notificationCount.friendRequests],
@@ -58,17 +59,17 @@ export default function LoggedInArea() {
   }
 
   return <div ref={bar} className={s.bar}>
-    <a href={'/users/' + userId + '/profile'} className={s.name} title={username}><span className={s.avatar}><PlayerHeadshot id={userId} name={username}/></span><span>{username}</span></a>
+    <a href={'/users/' + userId + '/profile'} className={s.name} title={username}><span className={s.avatar}><PlayerHeadshot id={userId} name={username}/></span><span>{username}<AdminBadge userId={userId} size={14}/></span></a>
     {toggle("Notifications", <><Bell/>{total > 0 && <span className={s.badge}>{total > 99 ? "99+" : total}</span>}</>, <>
       <div className={s.heading}>Notifications</div>
       {notices.map(([label, href, count]) => <a key={label} href={href}>{label}<span>{count ?? "–"}</span></a>)}
     </>, total ? "Notifications (" + total + ")" : "Notifications")}
-    {toggle("Robux", <><span className="icon-nav-robux"/><span>{amount}</span></>, <>
+    {toggle("Rikbux", <><span className="icon-nav-robux"/><span>{amount}</span></>, <>
       <div className={s.heading} title={exact}><span className="icon-nav-robux"/>{amount}</div>
-      <div className={s.soon}>Buy Robux <small>Coming soon</small></div>
+      <a href="/rikbux">Get Rikbux</a>
       <a href="/My/Money.aspx">My Transactions</a>
       <a href="/internal/promocodes">Redeem Rikorl Codes</a>
-    </>, "Robux · " + exact)}
+    </>, "Rikbux · " + exact)}
     {toggle("Settings", <span className="icon-nav-settings"/>, <>
       <a href="/My/Account">Settings</a>
       <a href="/help">Help</a>

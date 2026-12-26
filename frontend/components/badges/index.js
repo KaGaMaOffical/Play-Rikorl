@@ -73,13 +73,13 @@ const MembershipBadges = [
     },
     {
         name: 'Builders Club Badge',
-        desc: 'Members of the illustrious Builders Club display this badge proudly. The Builders Club is a paid premium service. Members receive several benefits: they earn a daily income of 15 Robux, they can sell their creations to others in the Rikorl Catalog, they get the ability to browse the web site without external ads, and they receive the exclusive Builders Club construction hat.',
+        desc: 'Members of the illustrious Builders Club display this badge proudly. The Builders Club is a paid premium service. Members receive several benefits: they earn a daily income of 15 Rikbux, they can sell their creations to others in the Rikorl Catalog, they get the ability to browse the web site without external ads, and they receive the exclusive Builders Club construction hat.',
         iconOne: 6,
         iconTwo: 0,
     },
     {
         name: ' Outrageous Builders Club Badge',
-        desc: 'Members of Outrageous Builders Club are VIP Pekorians. They are the cream of the crop. The Outrageous Builders Club is a paid premium service. Members receive 100 groups, 85 Robux per day, and many other benefits.',
+        desc: 'Members of Outrageous Builders Club are VIP Pekorians. They are the cream of the crop. The Outrageous Builders Club is a paid premium service. Members receive 100 groups, 85 Rikbux per day, and many other benefits.',
         iconOne: 7, // had to remove 1
         iconTwo: 0,
     },

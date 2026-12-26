@@ -121,9 +121,9 @@ function AvatarCard({asset, equipped}) {
     const s = useAvCardStyles();
     const store = AvatarInfoStore.useContainer();
     
-    return <div className={`${s.avatarCardWrapper}`}>
+    return <div data-item="" className={`${s.avatarCardWrapper}`}>
         <div className={`${s.avatarCardContainer}`}>
-            <div className={s.avatarCardImage} onClick={() => {
+            <div data-picture="" className={s.avatarCardImage} onClick={() => {
                 if (equipped) {
                     store.RemoveAsset(asset);
                 } else {
@@ -194,7 +194,7 @@ function AvatarCardList() {
         {
             page.listItems.map(item => {
                 const isEquipped = wearingAssets?.length && wearingAssets.map(d => d.assetId).includes(item.assetId);
-                return <AvatarCard asset={item} equipped={isEquipped}/>
+                return <AvatarCard key={item.assetId} asset={item} equipped={isEquipped}/>
             })
         }
         {

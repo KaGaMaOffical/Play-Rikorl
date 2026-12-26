@@ -66,7 +66,7 @@ export default function Navbar() {
       <a className={s.mark} href="/home" aria-label="Rikorl home">R</a>
       <div className={s.links}>
         <a href="/games">Charts</a><a href="/catalog">Marketplace</a>
-        <a href="/develop">Create</a><a href="/My/Money.aspx">Robux</a>
+        <a href="/develop">Create</a><a href="/rikbux">Rikbux</a>
       </div>
       <Search/>
       <a href="/download" className={s.download}><svg width="15" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M8 1v10M4 7l4 4 4-4M2 12v2h12v-2"/></svg>Download</a>

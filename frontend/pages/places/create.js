@@ -1,7 +1,8 @@
+import GameRules from "../../components/GameRules";
 import CreateGame from "../../components/createGame";
 
 const CreateGamePage = () => {
-    return <CreateGame />
+    return <><GameRules /><CreateGame /></>
 }
 
 export const getStaticProps = () => {

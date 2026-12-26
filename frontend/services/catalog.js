@@ -281,7 +281,7 @@ export const getModerationStatus = ({ assetID }) => {
  * @param {number|null} currency
  * @returns {Promise<PekoraCollectionPaginated<{itemType: string; id: number;}>>}
  */
-export const searchCatalog2 = ({
+export const searchCatalog2 = ({ marketplaceSale,
                                    category,
                                    subCategory = null,
                                    query = null,
@@ -297,7 +297,7 @@ export const searchCatalog2 = ({
                                    priceRange = null,
                                    currency = null,
                                }) => {
-    let url = '/v3/search/items?category=' + category + '&limit=' + limit + '&sortType=' + sort;
+    let url = '/v3/search/items?' + (marketplaceSale ? 'marketplaceSale=' + encodeURIComponent(marketplaceSale) + '&' : '') + 'category=' + category + '&limit=' + limit + '&sortType=' + sort;
     if (cursor) {
         url += '&cursor=' + encodeURIComponent(cursor);
     }

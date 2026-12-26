@@ -136,7 +136,7 @@ const BuyModal = () => {
         </>}
         footerElements={<div className="flex">
             <ActionButton
-                label={`Buy ${purchaseInfo.currency === 2 ? "Tickets" : "Robux"}`}
+                label={`Buy ${purchaseInfo.currency === 2 ? "Tickets" : "Rikbux"}`}
                 buttonStyle={`${btnStyles.newBuyButton} ${purchaseInfo.currency === 2 ? "tix" : ""}`}
                 onClick={async () => {
                     closeModal();

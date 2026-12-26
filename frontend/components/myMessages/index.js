@@ -1,3 +1,5 @@
+import {useLayoutYear} from "../../lib/layoutYear"
+import styles from "./inbox.module.css"
 import React, {useState} from "react";
 import { createUseStyles } from "react-jss";
 import MyMessagesStore from "../../stores/myMessages";
@@ -20,6 +22,14 @@ const MyMessages = props => {
   const store = MyMessagesStore.useContainer();
   const [tab, setTab] = useState('Inbox');
 
+  const [year]=useLayoutYear()
+  if(+year>=2021)return <div className={styles.inbox}>
+    <h1>Messages</h1>
+    {store.highlightedMessage?<LargeMessage {...store.highlightedMessage}/>:<>
+      <nav>{['Inbox','Sent','News','Archive'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{store.setChecked([]);setTab(t)}}>{t}</button>)}</nav>
+      <MessageRow key={tab} tab={tab==='News'?'notifications':tab.toLowerCase()}/>
+    </>}
+  </div>
   return <div className='container'>
     <AdBanner/>
     <div className={s.messagesContainer}>

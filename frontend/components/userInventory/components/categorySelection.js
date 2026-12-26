@@ -57,7 +57,7 @@ const CategorySelection = props => {
       name: 'Gears',
       value: 19,
     },
-    getFlag('accessoriesEnabled', false) ? {
+    props.modern || getFlag('accessoriesEnabled', false) ? {
       name: 'Accessories',
       value: 'Accessories',
       children: [
@@ -175,6 +175,12 @@ const CategorySelection = props => {
     store.setCategory(v);
   }
 
+  if(props.modern){
+    const sorted=[...options].sort((a,b)=>a.name.localeCompare(b.name))
+    return <aside className="col-12 col-lg-2"><h2>Category</h2>
+    {sorted.map(v=><div key={v.value}><button aria-pressed={store.category.value===v.value||!!v.children?.some(c=>c.value===store.category.value)} onClick={()=>onChange(v)}>{v.name}{v.children&&<span>›</span>}</button>
+    {v.children&&<section>{v.children.map(c=><button key={c.value} aria-pressed={store.category.value===c.value} onClick={()=>onChange(c)}>{c.name}</button>)}</section>}</div>)}</aside>
+  }
   return <div className='col-12 col-lg-2'>
     <div className='d-block d-lg-none'>
       <h2 className={s.categoryTitle}>CATEGORY</h2>

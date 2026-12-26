@@ -1,3 +1,4 @@
+import {useLayoutYear} from "../../lib/layoutYear"
 import { useEffect, useMemo, useState } from "react";
 import { createUseStyles } from "react-jss";
 import dayjs from "../../lib/dayjs";
@@ -590,6 +591,10 @@ const AcceptTradeModal = ({ isWorking, onCancel, onAccept }) => {
 };
 
 const TradesPage = () => {
+  const [year]=useLayoutYear()
+  const modern=+year>=2021
+  const [notice,setNotice]=useState(true)
+  const labels={inbound:'Received',outbound:'Sent',completed:'Completed',inactive:'Closed'}
   const s = useStyles();
   const auth = AuthenticationStore.useContainer();
   const trades = TradeStore.useContainer();
@@ -695,9 +700,10 @@ const TradesPage = () => {
         };
       }}
     /> : null}
-    <div className={s.shell}>
+    {modern&&notice&&<div className="rk-notice">Looking for your transactions and summary? <a href="/My/Money.aspx">View Rikbux transactions</a><button aria-label="Dismiss" onClick={()=>setNotice(false)}>×</button></div>}
+    <div className={s.shell+(modern?' rk-trades':'')}>
       <aside>
-        <div className={s.listHeader}>
+        {modern?<><header><h1>Trades</h1><a href="/help" aria-label="Help">ⓘ</a><a href="/My/Account" aria-label="Settings">⚙</a></header><nav>{tradeTypes.map(t=><button key={t.value} aria-pressed={t.value===trades.tradeType} onClick={()=>trades.setTradeType(t.value)}>{labels[t.value]}</button>)}</nav></>:<><div className={s.listHeader}>
           <h1 className={s.title}>Trades</h1>
           <select
             className={s.select}
@@ -708,9 +714,9 @@ const TradesPage = () => {
             {tradeTypes.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
           </select>
         </div>
-        <a className={s.helpLink} href="/help">How do I trade?</a>
+        <a className={s.helpLink} href="/help">How do I trade?</a></>}
         <div className={s.tradeList}>
-          {rows.length === 0 && trades.trades ? <div className={s.emptyState}>No trades found.</div> : null}
+          {rows.length === 0 && trades.trades ? <div className={s.emptyState}>{modern?<div className="rk-no-trades"><svg width="98" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="4"><rect x="11" y="11" width="78" height="78" strokeWidth="1" opacity=".2" transform="rotate(-15 50 50)"/><path d="M28 42l12-9m-12 9 12 9m-12-9h41M72 58l-12-9m12 9-12 9m12-9H31"/></svg><h2>You have no {labels[trades.tradeType]?.toLowerCase()} trades</h2><p>All offers will appear here.</p><a href="/help">Learn More</a></div>:'No trades found.'}</div> : null}
           {!trades.trades ? <div className={s.emptyState}>Loading trades...</div> : null}
           {rows.map((trade) => <TradeRow
             key={trade.id}
@@ -726,7 +732,7 @@ const TradesPage = () => {
         </div>
       </aside>
 
-      <main className={s.details}>
+      <main hidden={modern&&!trades.selectedTrade} className={s.details}>
         {partner ? <h1 className={s.detailTitle}>Trade with {partner.displayName || partner.name}</h1> : <h1 className={s.detailTitle}>Trade Details</h1>}
         {details?.expiration ? <p className={s.expires}>Expires on {dayjs(details.expiration).format("M/D/YY")}</p> : null}
         {loadError ? <div className={s.emptyState}>{loadError}</div> : null}

@@ -17,7 +17,7 @@ const useStyles = createUseStyles({
 });
 
 const SellItemCurrency = props => {
-  const {currency} = props; // 1 = Robux, 2 = tix
+  const {currency} = props; // 1 = Rikbux, 2 = tix
   const [feedback, setFeedback] = useState(null);
   const store = configureItemStore.useContainer();
   const s = useStyles();

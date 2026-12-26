@@ -3,6 +3,8 @@ import CatalogPageStore from "../../components/CatalogPage/stores/CatalogPageSto
 import Theme2016 from "../../components/theme2016";
 import AdBanner from "../../components/ad/adBanner";
 import AdSkyscraper from "../../components/ad/adSkyscraper";
+import Marketplace from "../../components/CatalogPage/Marketplace";
+import {useLayoutYear} from "../../lib/layoutYear";
 import CatalogPage from "../../components/CatalogPage";
 
 const useStyles = createUseStyles({
@@ -24,6 +26,8 @@ const useStyles = createUseStyles({
 
 const ModernCatalogPage = () => {
     const s = useStyles();
+    const [year] = useLayoutYear();
+    if (+year >= 2021) return <Marketplace />;
 
     return <CatalogPageStore.Provider>
             <Theme2016>
@@ -42,7 +46,7 @@ const ModernCatalogPage = () => {
 
 ModernCatalogPage.getInitialProps = () => {
     return {
-        title: 'Catalog - Rikorl',
+        title: 'Marketplace - Rikorl',
     }
 }
 

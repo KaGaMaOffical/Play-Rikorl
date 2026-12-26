@@ -18,7 +18,7 @@ const EarnHelp = props => {
 export const getStaticProps = () => {
     return {
         props: {
-            title: 'Earning Robux - Rikorl',
+            title: 'Earning Rikbux - Rikorl',
             disableWebsiteTheming: true,
         },
     };

@@ -1,3 +1,6 @@
+import {useLayoutYear} from "../../lib/layoutYear"
+import AdminBadge from "../AdminBadge"
+import m from "./friends.module.css"
 import { useEffect, useState } from "react";
 import { createUseStyles } from "react-jss";
 import getFlag from "../../lib/getFlag";
@@ -83,10 +86,30 @@ const UserFriends = props => {
   const auth = AuthenticationStore.useContainer();
 
   const [name, setName] = useState(null);
+  const [year]=useLayoutYear()
+  const modern=+year>=2021
+  const [search,filter]=useState('')
+  const [onlyTrusted,restrict]=useState(false)
+  const [trusted,save]=useState([])
+  const key='rikorl.trusted.'+auth.userId
+  useEffect(()=>{try{const ids=JSON.parse(localStorage.getItem(key)||'[]');save(Array.isArray(ids)?ids:[])}catch{save([])}},[key])
+  function toggle(id){
+    const next=trusted.includes(id)?trusted.filter(v=>v!==id):[...trusted,id]
+    save(next)
+    try{localStorage.setItem(key,JSON.stringify(next))}catch{}
+  }
   const [tab, setTab] = useState(null);
   useEffect(() => {
-    setTab(store.userId === auth.userId ? 'Friend Requests'  : 'Friends');
-  }, [store.userId, auth.userId]);
+    if(!modern)return setTab(store.userId === auth.userId ? 'Friend Requests':'Friends')
+    function sync(){
+      const target=location.hash.split('/').pop()
+      setTab(({following:'Followings',followers:'Followers','friend-requests':store.userId===auth.userId?'Friend Requests':'Friends'})[target]||'Friends')
+      setFollowEntries(null);setFollowCount(null);setPage(1);setCursor('');filter('');restrict(false)
+    }
+    sync()
+    window.addEventListener('hashchange',sync)
+    return ()=>window.removeEventListener('hashchange',sync)
+  }, [store.userId, auth.userId,modern]);
 
   const [friends, setFriends] = useState(null);
   const [followEntries, setFollowEntries] = useState(null);
@@ -168,16 +191,24 @@ const UserFriends = props => {
   const cardStyles = useCardStyles();
 
   if (!store.userId) return null;
-  if (!friends) return null;
+  if (!friends||!tab) return null;
+  const own=store.userId===auth.userId
+  const visible=friends.filter(v=>(!modern||!onlyTrusted||trusted.includes(v.id))&&(!modern||v.name?.toLowerCase().includes(search.trim().toLowerCase())))
 
-  const arrayToUse = (tab === 'Friends' ? friends.slice((page * limit - limit), page * limit - 1) : followEntries && followEntries.data);
-  const pageCount = Math.ceil((tab === 'Friends' ? friends.length : followCount) / limit);
+  const arrayToUse = (tab === 'Friends' ? visible.slice((page-1)*limit,page*limit) : followEntries && followEntries.data);
+  const pageCount = Math.ceil((tab === 'Friends' ? visible.length : followCount) / limit);
   const options = ['Friends', 'Followers', 'Followings'];
   if (store.userId === auth.userId) {
     options.unshift('Friend Requests');
   }
 
-  return <div className={'container ssp ' + s.friendsContainer}>
+  return <div className={modern?m.friends:'container ssp '+s.friendsContainer}>
+    {modern?<><h1>{own?'My Friends':name+"'s Friends"}</h1>
+    <nav>{[['Friends','friends'],['Followings','following'],['Followers','followers'],...(own?[['Friend Requests','friend-requests']]:[])].map(([label,path])=><a key={path} aria-current={tab===label?'page':undefined} href={'#!/'+path}>{label==='Followings'?'Following':label==='Friend Requests'?'Requests':label}</a>)}</nav>
+    <header><h2>{tab==='Followings'?'Following':tab} ({tab==='Friends'?visible.length:followCount??'…'})</h2>
+    {tab==='Friends'&&<input type="search" placeholder="Search Friends" aria-label="Search Friends" value={search} onChange={e=>{filter(e.target.value);setPage(1)}}/>}</header>
+    {own&&tab==='Friends'&&<div>{['All','Trusted'].map((l,i)=><button key={l} aria-pressed={onlyTrusted===!!i} onClick={()=>{restrict(!!i);setPage(1)}}>{l}</button>)}</div>}
+    {arrayToUse?.length===0&&<p>No results found.</p>}</>:<>
     <div className='row'>
       <div className='col-12'>
         <h3 className={'mb-0 fw-300 ' + s.title}>
@@ -208,6 +239,7 @@ const UserFriends = props => {
         </h2>
       </div>
     </div>
+    </>}
     <div className='row mt-2'>
       {
         arrayToUse && arrayToUse.map(v => {
@@ -234,7 +266,8 @@ const UserFriends = props => {
                                 {v.name}
                               </a>
                             </Link>
-                            <VerifiedBadge userId={v.id}/>
+                            <AdminBadge userId={v.id}/><VerifiedBadge userId={v.id}/>
+                            {modern&&own&&tab==="Friends"&&<button title="Saved on this device" aria-pressed={trusted.includes(v.id)} onClick={()=>toggle(v.id)}>{trusted.includes(v.id)?"Trusted":"Trust"}</button>}
                           </p>
                         </div>
                         {

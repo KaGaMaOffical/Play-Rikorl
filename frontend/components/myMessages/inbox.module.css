@@ -1,0 +1,12 @@
+.inbox{max-width:1100px;padding:28px 18px;margin:auto;color:var(--rk-text);font:500 15px/1.5 Arial,sans-serif}
+.inbox h1{font-size:29px!important;font-weight:800!important;color:inherit!important;margin:0 0 28px}
+.inbox nav{display:flex;margin-bottom:24px;border-bottom:1px solid var(--rk-card)}
+.inbox button,.inbox input[type=button]{border:none!important;border-radius:7px;background:var(--rk-card)!important;color:inherit!important;font-weight:bold;padding:10px}
+.inbox nav button{flex:1;background:none!important;border-radius:0}
+.inbox nav button[aria-pressed=true]{border-bottom:2px solid currentColor!important}
+.inbox [data-message]{background:var(--rk-nav)!important;color:inherit!important;border:1px solid var(--rk-card);border-radius:8px;padding:14px 18px!important;margin:10px 0;cursor:pointer}
+.inbox [data-message]:hover{background:var(--rk-card)!important}
+.inbox [data-message] p,.inbox [data-message] span{color:inherit!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0}
+.inbox time{float:right;font-size:12px}
+.inbox small{font-weight:400}
+.inbox input[type=checkbox]{accent-color:#345cff;width:18px;height:18px}

@@ -525,7 +525,7 @@ const TradeSidePanel = ({ title, items, robux, setRobux, onRemoveItem }) => {
         className={s.robuxInput}
         inputMode="numeric"
         value={robux}
-        placeholder="Plus Robux amount"
+        placeholder="Plus Rikbux amount"
         onChange={e => setRobux(clampRobuxInput(e.currentTarget.value))}
       />
     </div>

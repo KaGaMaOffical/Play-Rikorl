@@ -43,7 +43,8 @@ public class CatalogControllerV3 : ControllerBase
         PriceOption? priceOption = null,
         CurrencyType2? currency = null,
         long? minPrice = null,
-        long? maxPrice = null
+        long? maxPrice = null,
+        string? marketplaceSale = null
         )
     {
         if (FeatureFlags.IsDisabled(FeatureFlag.EconomyEnabled))
@@ -54,6 +55,7 @@ public class CatalogControllerV3 : ControllerBase
         
         var request = new CatalogSearchRequest2
         {
+            marketplaceSale = marketplaceSale,
             category = category,
             keyword = keyword,
             subcategory = subcategory,

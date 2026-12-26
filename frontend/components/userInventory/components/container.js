@@ -1,3 +1,5 @@
+import {useLayoutYear} from '../../../lib/layoutYear'
+import auth from '../../../stores/authentication'
 import { useEffect } from "react";
 import UserInventoryStore from "../stores/userInventoryStore"
 import {createUseStyles} from "react-jss";
@@ -19,6 +21,9 @@ const useStyles = createUseStyles({
 const Container = props => {
   const store = UserInventoryStore.useContainer();
   const s = useStyles();
+  const [year]=useLayoutYear()
+  const modern=+year>=2021
+  const own=Number(auth.useContainer().userId)===Number(props.userId)
   useEffect(() => {
     store.setMode(props.mode);
     store.setUserId(props.userId);
@@ -28,13 +33,13 @@ const Container = props => {
     store.requestInventory(props.mode, props.userId, store.category.value, '');
   }, [props]);
 
-  return <div className={'container ' + s.container}>
+  return <div className={'container ' + s.container+(modern?' rk-inventory':'')}>
     <div className='row'>
       <div className='col-12'>
-        <h1 className={s.title}>{store.userInfo?.name}'s {props.mode}</h1>
+        <h1 className={s.title}>{modern&&own?'My':(store.userInfo?.name||'')+"'s"} {props.mode}</h1>
       </div>
-      <CategorySelection />
-      <InventoryGrid />
+      <CategorySelection modern={modern}/>
+      <InventoryGrid modern={modern}/>
     </div>
   </div>
 }

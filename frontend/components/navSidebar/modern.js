@@ -27,7 +27,7 @@ export default function ModernSidebar(){
  ["Home","/home","home"],["Profile",user+"/profile","profile"],["Messages","/My/Messages","message",n.messages],
  ["Friends",user+"/friends","friends",n.friendRequests],["Avatar","/My/Avatar","avatar"],["Inventory",user+"/inventory","bag"],
  ["Trade","/trades","trade",n.trades],["Korimons","https://trade.rokori.com/","chart"],["Toy Store",null,"gift"],
- ["Christmas Calendar",null,"calendar"],["Communities","/groups","group"],["Donate & Rewards","/donate","donate"],
+ ["Christmas Calendar",null,"calendar"],["Communities","/groups","group"],
  ["Download","/download","download"],["Forums","/Forum/Default.aspx","message"],["Support","/support","profile"]
  ];
  if(isStaff)links.push(["Panel","/admin","panel"]);
@@ -35,5 +35,5 @@ export default function ModernSidebar(){
  <aside className={s.side}><ul>{links.map(([label,url,icon,count])=><li key={label}>
  <a href={url||undefined} aria-disabled={!url} title={url?label:label+" · Coming soon"} rel="noreferrer">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[icon]}/></svg><span>{label}</span>{count>0&&<b>{count}</b>}</a>
- </li>)}</ul><a className={s.cta} href="/help/earn">Earn Free Robux</a><a className={s.cta} href="/internal/membership">Rikorl Plus</a></aside></>;
+ </li>)}</ul><a className={s.cta} href="/rikbux">Earn Free Rikbux</a><a className={s.cta} href="/internal/membership">Rikorl Plus</a></aside></>;
 }
