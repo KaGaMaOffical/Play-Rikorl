@@ -11,6 +11,7 @@ using Roblox.Web.Infrastructure.Extensions;
 using Roblox.Website.ExceptionHandlers;
 using Roblox.Website.HostedServices;
 using Roblox.Website.Middleware;
+using Roblox.Website.Services;
 
 namespace Roblox.Website.Startup;
 
@@ -116,6 +117,14 @@ public static class RobloxWebsiteBuilderExtensions
         services.AddRobloxTelemetry(configuration, "Roblox.Website", environment.EnvironmentName);
         services.AddRazorPages();
         services.AddRobloxWebInfrastructure(configuration);
+        services.AddHttpClient<DiscordSignupNotifier>(client =>
+                client.Timeout = TimeSpan.FromSeconds(5))
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = false,
+                UseCookies = false,
+            })
+            .RemoveAllLoggers();
         services.AddSingleton<Roblox.EconomyChat.ChatService>();
         services.AddRequestDecompression();
         services.AddControllers(options =>

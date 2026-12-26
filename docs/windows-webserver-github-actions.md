@@ -104,6 +104,7 @@ Recommended split:
   - optional `RedisAuthentication`
 - `Roblox.Website`
   - keep your existing full production config
+  - `Discord:SignupWebhookUrl` (required to enable signup notifications)
 - `Roblox.Services.Data`
   - `Authorization`
   - `Postgres`
@@ -137,6 +138,8 @@ Recommended split:
   - `Discord:WebhookUrl`
 
 Keep these Donation credentials only in the server-local `appsettings.Production.json`. Do not commit them. Rotate any Stripe webhook secret or infrastructure credential that was previously committed.
+
+Keep `Discord:SignupWebhookUrl` only in the server-local `Roblox.Website\appsettings.Production.json`, or configure it as the runtime environment variable `Discord__SignupWebhookUrl`. Use a newly rotated webhook URL; notifications are sent only after a successful signup with verified Discord identity. This webhook sends messages but does not create an online bot presence.
 
 Set the frontend destination in the server-local `Roblox.ApiProxy\appsettings.Production.json`:
 

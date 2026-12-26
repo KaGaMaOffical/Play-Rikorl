@@ -11,12 +11,19 @@ using Roblox.Models.Users;
 using Roblox.Services;
 using Roblox.Services.App.FeatureFlags;
 using Roblox.Services.Exceptions;
+using Roblox.Website.Services;
 using ControllerBase = Roblox.Website.Controllers.ControllerBase;
 
 namespace Roblox.Website.Pages.Auth;
 
 public class Landing : RobloxPageModel
 {
+    private readonly DiscordSignupNotifier _discordSignupNotifier;
+
+    public Landing(DiscordSignupNotifier discordSignupNotifier)
+    {
+        _discordSignupNotifier = discordSignupNotifier;
+    }
 
     public string? loginError { get; set; }
     public string? signupError { get; set; }
@@ -400,6 +407,8 @@ public class Landing : RobloxPageModel
             var asset = await services.assets.CreatePlace(createdUser.userId, signupUsername, CreatorType.User, createdUser.userId);
             await services.games.CreateUniverse(asset.placeId);
         }
+
+        await _discordSignupNotifier.NotifyAsync(discordUser.Username, signupUsername!, DateTimeOffset.UtcNow);
 
         HttpContext.Response.Cookies.Delete("PEKORA-DISCORD");
 
