@@ -9,6 +9,8 @@ COPY api/knexfile.js ./
 COPY api/migrations ./migrations
 COPY deploy/migrate.js ./migrate.js
 
+RUN mkdir -p /app/public/images/groups
+
 EXPOSE 10000
 
 CMD ["sh", "-c", "node migrate.js && node -e \"require('http').createServer((q,s)=>s.end('ok')).listen(10000)\""]
