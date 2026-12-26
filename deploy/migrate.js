@@ -2,6 +2,13 @@
 const knexFactory = require('knex');
 const config = require('/app/knexfile.js');
 
+// Render Postgres uses a cert node-postgres doesn't trust — disable verification.
+if (config.connection && typeof config.connection === 'string') {
+  config.connection = { connectionString: config.connection, ssl: { rejectUnauthorized: false } };
+} else if (config.connection) {
+  config.connection.ssl = { rejectUnauthorized: false };
+}
+
 console.log('[migrate] client=' + config.client + ' db=' + (config.connection && config.connection.database ? config.connection.database : config.connection));
 
 const knex = knexFactory(config);
