@@ -144,6 +144,8 @@ Keep `Discord:SignupWebhookUrl` only in the server-local `Roblox.Website\appsett
 
 Configure the Discord OAuth client secret securely in the `Roblox.Website` runtime as `Discord__ClientSecret`; do not commit its value. In the Discord Developer Portal, add `https://play-rikorl.onrender.com/api/discordapplicationcallback` to OAuth2 Redirects. The application callback defaults to `/api/discordapplicationcallback` when `Discord:ApplicationCallback` is unset.
 
+Discord verification remains required for signups by default. To temporarily allow signups without Discord verification on Render, add the `Discord__RequireSignupVerification` environment variable to the `Roblox.Website` service and set its value to `false`. Remove the variable or set it to `true` to require verification again. Unverified signups are stored without Discord identity fields and are not reported as Discord-verified signups.
+
 Set the frontend destination in the server-local `Roblox.ApiProxy\appsettings.Production.json`:
 
 ```json

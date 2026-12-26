@@ -79,6 +79,7 @@ public sealed class RobloxDiscordOptions
     public string ClientId { get; set; } = string.Empty;
     public string ClientSecret { get; set; } = string.Empty;
     public string SignupWebhookUrl { get; set; } = string.Empty;
+    public bool RequireSignupVerification { get; set; } = true;
     public string GuildId { get; set; } = string.Empty;
     public string BotToken { get; set; } = string.Empty;
     public string LogChannelId { get; set; } = string.Empty;

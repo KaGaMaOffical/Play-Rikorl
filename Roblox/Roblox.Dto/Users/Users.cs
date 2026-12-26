@@ -175,8 +175,8 @@ public class CreateUserApplicationRequest
     public string? verifiedId { get; set; }
     public string? verifiedUsername { get; set; }
     public string? verificationPhrase { get; set; }
-    public string discordId { get; set; }
-    public string discordUsername { get; set; }
+    public string? discordId { get; set; }
+    public string? discordUsername { get; set; }
     public long? refferedBy{ get; set; }
     public long? robloxId { get; set; }
 }
