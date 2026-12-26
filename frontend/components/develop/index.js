@@ -35,7 +35,7 @@ const Develop = props => {
   const [tab, setTab] = useState(null);
 
   const [groupId, setGroupId] = useState(null);
-  const [groups, dispatchGroups] = useReducer(myGroups, null);
+  const [groups, dispatchGroups] = useReducer(myGroups, []);
   const auth = authentication.useContainer();
   useEffect(() => {
     if (!auth.userId) return;
