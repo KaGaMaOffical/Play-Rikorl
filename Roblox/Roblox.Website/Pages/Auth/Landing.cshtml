@@ -168,7 +168,7 @@
         &copy; 2026 Rikorl. Not affiliated with Roblox Corporation.
     </div>
 
-    <div id="landing-config" data-sitekey="@Model.siteKey" data-autoopenlogin="@(Model.loginError != null || Context.Request.Query["mode"] == "login" ? "true" : "false")" style="display:none;"></div>
+    <div id="landing-config" data-sitekey="@Model.siteKey" data-autoopenlogin="@(Model.loginError != null || ViewContext.HttpContext.Request.Query["mode"] == "login" ? "true" : "false")" style="display:none;"></div>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="/js/landing.js" defer></script>
 </body>
