@@ -3,7 +3,6 @@ using DSharpPlus.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Roblox.Dto.Users;
 using Roblox.Libraries.Captcha;
-using Roblox.Libraries.DiscordApi;
 using Roblox.Logging;
 using Roblox.Metrics;
 using Roblox.Models.Assets;
@@ -23,10 +22,6 @@ public class Landing : RobloxPageModel
     public string? signupSuccess { get; set; }
     public bool loginDisabled { get; set; }
     public bool signupDisabled { get; set; }
-    public DiscordUser? discordUser { get; set; }
-    public string? discordAvatarUrl => discordUser != null && discordUser.AvatarHash != null
-        ? $"https://cdn.discordapp.com/avatars/{discordUser.Id}/{discordUser.AvatarHash}.png?size=64"
-        : null;
     public string siteKey => Configuration.HCaptchaPublicKey;
 
     [BindProperty]
@@ -47,28 +42,10 @@ public class Landing : RobloxPageModel
     [BindProperty]
     public string? formAction { get; set; }
 
-    private async Task LoadDiscordUser()
-    {
-        if (discordAccessToken == null) return;
-        try
-        {
-            var discordOAuth = new DiscordApi(discordAccessToken, Configuration.DiscordApplicationCallback);
-            var info = await discordOAuth.GetUserInfo();
-            if (info != null)
-                discordUser = info;
-        }
-        catch (Exception)
-        {
-            HttpContext.Response.Cookies.Delete("PEKORA-DISCORD");
-        }
-    }
-
     public async Task<IActionResult> OnGet()
     {
         if (userSession != null)
             return Redirect("/home");
-
-        await LoadDiscordUser();
 
         try
         {
@@ -114,8 +91,6 @@ public class Landing : RobloxPageModel
 
     public async Task<IActionResult> OnPost()
     {
-        await LoadDiscordUser();
-
         if (formAction == "signup")
             return await HandleSignup();
 
@@ -263,12 +238,6 @@ public class Landing : RobloxPageModel
             return Page();
         }
 
-        if (discordAccessToken == null || discordUser == null)
-        {
-            signupError = "Please verify your Discord account to sign up.";
-            return Page();
-        }
-
         if (string.IsNullOrWhiteSpace(signupUsername))
         {
             signupError = "Please enter a username.";
@@ -320,12 +289,6 @@ public class Landing : RobloxPageModel
             return Page();
         }
 
-        if (await services.users.CheckDuplicateDiscord(discordUser.Id.ToString()))
-        {
-            signupError = "There was already an account made with this Discord account. Please try to login instead.";
-            return Page();
-        }
-
         if (!await HCaptcha.IsValid(rawIpAddress, captchaResponse))
         {
             signupError = "Your captcha could not be verified. Please try again.";
@@ -353,8 +316,6 @@ public class Landing : RobloxPageModel
             {
                 about = "Signed up",
                 socialPresence = "",
-                discordId = discordUser.Id.ToString(),
-                discordUsername = discordUser.Username,
                 isVerified = true,
                 verifiedUrl = null,
                 verifiedId = null,
@@ -401,7 +362,6 @@ public class Landing : RobloxPageModel
             await services.games.CreateUniverse(asset.placeId);
         }
 
-        HttpContext.Response.Cookies.Delete("PEKORA-DISCORD");
 
         return Redirect("/home");
     }
